@@ -115,7 +115,7 @@ T = {
     "og_title": ("Zonorah · Media Neuroscience Lab",) * 3,
     "pg_home": ("Home", "Inicio", "Beranda"),
     "pg_method": ("Method", "Método", "Metode"),
-    "pg_research": ("Research", "Investigación", "Riset"),
+    "pg_research": ("Neuroscience Lab",) * 3,
     "pg_data": ("The instrument", "El instrumento", "Instrumen"),
     "pg_studies": ("Sample studies", "Estudios de muestra", "Studi contoh"),
     "pg_privacy": ("Privacy", "Privacidad", "Privasi"),
