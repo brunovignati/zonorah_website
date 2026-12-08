@@ -187,7 +187,7 @@ def render(lang, x, head, ruta, app, LAB_URL, EMAIL, FILAS, script_idioma, pg="r
     if cuerpo is not None:   # otra página con el mismo marco (cabecera, pie, estilos)
         a, b = out.index("<main>") + 6, out.index("</main>")
         out = out[:a] + "\n" + cuerpo + "\n" + out[b:]
-        out = out.replace('<script defer src="/map/nlab.js?v=2"></script>', '<script defer src="/map/nrep.js?v=1"></script>')
-        out = out.replace('<link rel="stylesheet" href="/map/nlab.css?v=2">', '<link rel="stylesheet" href="/map/nlab.css?v=2"><link rel="stylesheet" href="/map/nrep.css?v=1">')
+        out = out.replace('<script defer src="/map/nlab.js?v=2"></script>', '<script defer src="/map/nrep.js?v=2"></script>')
+        out = out.replace('<link rel="stylesheet" href="/map/nlab.css?v=2">', '<link rel="stylesheet" href="/map/nlab.css?v=2"><link rel="stylesheet" href="/map/nrep.css?v=3">')
         out = out.replace('<body class="nlab">', '<body class="nlab nrep">')
     return out

@@ -75,5 +75,45 @@ def cuerpo(old: str) -> str:
 <section class="rs rd" id="demo"><div class="rs-in"><div class="rs-h"><h2>{e(h2d)}</h2><p>{e(leadd)}</p></div><div class="rd-b"><div class="ctas">{acts}</div>{form}<p class="rx">{e(nota2)}</p></div></div></section>"""
 
 
+T = {
+    "h1": ("Reports", "Reports", "Reports"),
+    "sector": ("Sector", "Sector", "Sektor"),
+    "sector_ph": ("Choose a sector", "Elige un sector", "Pilih sektor"),
+    "company": ("Company", "Empresa", "Perusahaan"),
+    "company_ph": ("Where do you work?", "¿Dónde trabajas?", "Di mana Anda bekerja?"),
+    "email": ("Corporate email", "Correo corporativo", "Email perusahaan"),
+    "email_ph": ("you@company.com", "tu@empresa.com", "anda@perusahaan.com"),
+    "lang": ("Language of the report", "Idioma del informe", "Bahasa laporan"),
+    "send": ("Download report", "Descargar informe", "Unduh laporan"),
+    "sending": ("Preparing…", "Preparando…", "Menyiapkan…"),
+    "ok": ("Your report is ready.", "Tu informe está listo.", "Laporan Anda siap."),
+    "open": ("Open the PDF", "Abrir el PDF", "Buka PDF"),
+    "again": ("Download another sector", "Descargar otro sector", "Unduh sektor lain"),
+    "err": ("Something went wrong. Try again.", "Algo salió mal. Inténtalo de nuevo.", "Terjadi kesalahan. Coba lagi."),
+}
+IDIOMAS = (("es", "Español"), ("id", "Bahasa Indonesia"))
+
+
+def formulario(lang, x, SECTORES, app):
+    i = {"en": 0, "es": 1, "id": 2}[lang]
+    t = lambda k: T[k][i]  # noqa: E731
+    idx = {"en": 1, "es": 2, "id": 3}[lang]
+    opts = "".join(f'<option value="{e(sec[0])}">{e(sec[idx])}</option>' for sec in SECTORES)
+    langs = "".join(f'<label class="rl"><input type="radio" name="idioma" value="{v}"{" checked" if v == "es" else ""}><span>{n}</span></label>' for v, n in IDIOMAS)
+    msgs = e(__import__("json").dumps({k: t(k) for k in ("send", "sending", "err")}, ensure_ascii=False), quote=True)
+    return (f'<section class="rh"><div class="ngrid" aria-hidden="true"></div><div class="rh-in"><h1><span class="nl"><span>{e(t("h1"))}</span></span></h1></div></section>'
+            f'<section class="rf"><form class="rbox" id="repForm" data-lang="{lang}" data-msg="{msgs}" novalidate>'
+            f'<label class="rfl"><span>{e(t("sector"))}</span><select name="sector" required><option value="" selected disabled>{e(t("sector_ph"))}</option>{opts}</select></label>'
+            f'<label class="rfl"><span>{e(t("company"))}</span><input name="empresa" type="text" maxlength="120" placeholder="{e(t("company_ph"))}" autocomplete="organization" required></label>'
+            f'<label class="rfl"><span>{e(t("email"))}</span><input name="correo" type="email" placeholder="{e(t("email_ph"))}" autocomplete="email" required></label>'
+            f'<fieldset class="rfl rfs"><legend>{e(t("lang"))}</legend><div class="rls">{langs}</div></fieldset>'
+            f'<input class="rtrap" name="web" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">'
+            f'<p class="rerr" id="repErr" role="alert" hidden></p>'
+            f'<button class="btn pri rsend" type="submit">{e(t("send"))}</button>'
+            f'<div class="rok" id="repOk" hidden><p>{e(t("ok"))}</p><a class="btn pri" id="repLink" href="#" target="_blank" rel="noopener">{e(t("open"))}</a><button class="btn" type="button" id="repAgain">{e(t("again"))}</button></div>'
+            f'</form></section>')
+
+
 def nuevo(lang, old, x, head, ruta, app, LAB_URL, EMAIL, FILAS, script_idioma):
-    return laboratorio.render(lang, x, head, ruta, app, LAB_URL, EMAIL, FILAS, script_idioma, pg="studies", cuerpo=cuerpo(old))
+    from content import SECTORES
+    return laboratorio.render(lang, x, head, ruta, app, LAB_URL, EMAIL, FILAS, script_idioma, pg="studies", cuerpo=formulario(lang, x, SECTORES, app))

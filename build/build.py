@@ -92,10 +92,10 @@ def head_nuevo(lang: str, pg: str, x: dict) -> str:
         grafo.append({"@type": "BreadcrumbList", "@id": url(lang, pg) + "#crumbs", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": x["pg_home"], "item": url(lang, "home")},
             {"@type": "ListItem", "position": 2, "name": x[f"pg_{pg}"], "item": url(lang, pg)}]})
-    if pg in FAQ_PAGINAS:
+    if False and pg in FAQ_PAGINAS:   # Reports ya no muestra preguntas: no se declaran en los datos estructurados
         grafo.append({"@type": "FAQPage", "@id": url(lang, pg) + "#faq", "inLanguage": lang, "isPartOf": {"@id": url(lang, pg) + "#page"},
                       "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ[lang]]})
-    if pg == "studies":
+    if False and pg == "studies":   # los PDF ahora se piden con el formulario: no se listan como enlaces directos
         idx = {"en": 2, "es": 3, "id": 4}[lang]
         grafo.append({"@type": "ItemList", "@id": url(lang, pg) + "#informes", "name": x["pg_studies"],
                       "numberOfItems": len(SECTORES), "itemListElement": [
