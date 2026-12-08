@@ -255,7 +255,7 @@ def pagina(lang: str, pg: str) -> str:
     rp('<span class="line-inner">Sintonizados</span>', f'<span class="line-inner">{e(x["h1b"])}</span>', 1)
     rp('<span class="line-inner"><em>las 24 horas.</em></span>', f'<span class="line-inner"><em>{e(x["h1c"])}</em></span>', 1)
     # La frase va ENCIMA del bloque de botones (dentro de él se aplastaba al lado de los botones en móvil).
-    rp('<div class="hero-bottom">', f'<p class="lead hero-lead" data-reveal>{e(x["hero_lead"])}</p>\n      <div class="hero-bottom">', 1)
+    rp('<div class="hero-bottom">', f'<p class="lead hero-lead" data-reveal>{e(x["hero_lead"].split(", ", 1)[0])},<span class="lead-g">{e(x["hero_lead"].split(", ", 1)[1])}</span></p>\n      <div class="hero-bottom">', 1)
     rp('href="/datos/planes" data-cursor="Ir">Empieza gratis', f'href="{app("/platform/")}" data-cursor="Ir">{e(x["hero_cta1"])}', 1)
     rp('href="#como" data-scroll data-cursor="Bajar">Cómo funciona', f'href="{ruta(lang, "method")}" data-cursor="Ir">{e(x["hero_cta2"])}', 1)
 
