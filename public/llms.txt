@@ -8,7 +8,7 @@ The name Zonorah designates two things: an instrument that records and counts br
 
 - [Home](https://zonorah.com/): Zonorah is an instrument for observing broadcast media, used in academic research, and the Media Neuroscience Lab that offers it to the public by subscription.
 - [Method](https://zonorah.com/method/): How Zonorah records, transcribes and counts radio, TV and YouTube, what the numbers cannot tell you, and how to cite them.
-- [Neuroscience Lab](https://zonorah.com/research/): The purpose of the Zonorah laboratory, public access to its instrument by subscription, the custom report in each paid plan and studies for organisations.
+- [Neuroscience Lab](https://zonorah.com/neuroscience-lab/): The purpose of the Zonorah laboratory, public access to its instrument by subscription, the custom report in each paid plan and studies for organisations.
 - [The instrument](https://zonorah.com/data/): Minutes given to a word on radio, television and YouTube, with downloadable tables and an assistant that answers from the transcripts. Free plan and paid subscriptions.
 - [Sample studies](https://zonorah.com/studies/): Ten PDF reports from one week of radio and TV in September 2026, one per sector. The reports are in Spanish.
 - [Privacy](https://zonorah.com/privacy/): What Zonorah stores, what it does not store and how to delete your account. No recordings are kept.

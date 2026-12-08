@@ -26,9 +26,9 @@ NOMBRES = {"en": "English", "es": "Español", "id": "Bahasa Indonesia"}
 # Páginas: una URL por tema e idioma. «home» es la raíz de cada idioma.
 PAGINAS = ("home", "method", "research", "data", "studies", "privacy", "terms")
 SLUGS = {
-    "en": {"home": "", "method": "method", "research": "research", "data": "data", "studies": "studies", "privacy": "privacy", "terms": "terms"},
-    "es": {"home": "", "method": "metodo", "research": "investigacion", "data": "datos-abiertos", "studies": "estudios", "privacy": "privacidad", "terms": "terminos"},
-    "id": {"home": "", "method": "metode", "research": "riset", "data": "data", "studies": "studi", "privacy": "privasi", "terms": "ketentuan"},
+    "en": {"home": "", "method": "method", "research": "neuroscience-lab", "data": "data", "studies": "studies", "privacy": "privacy", "terms": "terms"},
+    "es": {"home": "", "method": "metodo", "research": "neuroscience-lab", "data": "datos-abiertos", "studies": "estudios", "privacy": "privacidad", "terms": "terminos"},
+    "id": {"home": "", "method": "metode", "research": "neuroscience-lab", "data": "data", "studies": "studi", "privacy": "privasi", "terms": "ketentuan"},
 }
 PREFIJO = {"en": "", "es": "es/", "id": "id/"}
 
