@@ -49,3 +49,5 @@ labSize(); addEventListener('resize', labSize); addEventListener('load', labSize
 function loop() { dataUI(); platUI(); labUI(); hdr.classList.toggle('solid', scrollY > 40); requestAnimationFrame(loop); }
 loop();
 })();
+
+{ const b = document.getElementById('bur'); if (b) { const set = o => { document.documentElement.classList.toggle('menu', o); b.setAttribute('aria-expanded', o); }; b.addEventListener('click', () => set(!document.documentElement.classList.contains('menu'))); document.querySelectorAll('#nav a').forEach(a => a.addEventListener('click', () => set(false))); } }

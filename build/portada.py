@@ -67,7 +67,7 @@ def render(lang: str, x: dict, head: str, ruta, app, LAB_URL: str, EMAIL: str, F
     i = {"en": 0, "es": 1, "id": 2}[lang]
     fmt = lambda n: f"{n:,}".replace(",", "," if lang == "en" else ".")  # noqa: E731
     t = lambda k: P[k][i].replace("{R}", fmt(TOT["r"])).replace("{T}", fmt(TOT["t"])).replace("{S}", fmt(TOT["s"]))  # noqa: E731
-    nav = [("#story", t("nav_story")), ("#data", t("nav_data")), ("#platform", t("nav_plat")), (ruta(lang, "research"), t("nav_lab")), (ruta(lang, "method"), t("nav_method"))]
+    nav = [(ruta(lang, d), x["pg_" + d]) for d in ("method", "research", "data", "studies")] + [(app("/platform/"), x["n_chat"])]
     navh = "".join(f'<a href="{h}">{e(n)}</a>' for h, n in nav)
     langs = "".join(f'<a href="{ruta(l, "home")}"{" aria-current=true" if l == lang else ""} hreflang="{l}">{l.upper()}</a>' for l in ("en", "es", "id"))
     flecha = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
@@ -96,7 +96,7 @@ def render(lang: str, x: dict, head: str, ruta, app, LAB_URL: str, EMAIL: str, F
 {script_idioma(lang, x)}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/map/portada.css?v=3">
+<link rel="stylesheet" href="/map/portada.css?v=4">
 <noscript><style>.intro{{display:none}}.stage{{position:relative!important;height:auto!important}}</style></noscript>
 </head>
 <body>
@@ -104,7 +104,7 @@ def render(lang: str, x: dict, head: str, ruta, app, LAB_URL: str, EMAIL: str, F
 <div class="intro" id="intro" aria-hidden="true"><i class="idot"></i><span class="count" id="count">0</span></div>
 <header id="hdr"><a class="brand" href="{ruta(lang, "home")}" aria-label="Zonorah">Zonorah<i></i></a>
 <nav id="nav" aria-label="Main">{navh}</nav>
-<div class="hdr-r"><span class="lang">{langs}</span><a class="pill" href="{plat}">{e(t("nav_cta"))}</a></div></header>
+<div class="hdr-r"><span class="lang">{langs}</span><a class="pill" href="{plat}">{e(t("nav_cta"))}</a><button id="bur" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button></div></header>
 
 <main>
 <section id="story" class="story" aria-label="{e(t("nav_story"))}">
@@ -159,7 +159,7 @@ def render(lang: str, x: dict, head: str, ruta, app, LAB_URL: str, EMAIL: str, F
 <footer><div class="fin"><a class="brand" href="{ruta(lang, "home")}">Zonorah<i></i></a><div class="fl">{foot}</div><a href="mailto:{EMAIL}">{EMAIL}</a><span>© 2026 Zonorah · {e(x["updated"])} {e(x.get("_fecha", ""))}</span></div></footer>
 
 <script>window.ZCFG={cfg};</script>
-<script defer src="/map/world.js"></script><script defer src="/map/stage.js?v=3"></script><script defer src="/map/site.js?v=3"></script>
+<script defer src="/map/world.js"></script><script defer src="/map/stage.js?v=3"></script><script defer src="/map/site.js?v=4"></script>
 </body>
 </html>
 """
