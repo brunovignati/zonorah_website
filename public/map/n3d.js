@@ -78,16 +78,16 @@ function init() {
   let t0 = performance.now(), last = 0;
   function target() {
     const mob = W < 980;
-    if (vis(secs.hero) && scrollY < Hh * .9) return { x: 0, y: mob ? -.15 : .02, sc: mob ? .95 : 1.1, ry: .35 + scrollY / Hh * 1.2, op: 1 - clamp(scrollY / (Hh * .8)) * .0, tab: -1 };
+    if (vis(secs.hero) && scrollY < Hh * .9) return { x: 0, y: mob ? -.3 : -.5, sc: mob ? 1.2 : 1.75, ry: .35 + scrollY / Hh * 1.2, op: 1 - clamp(scrollY / (Hh * .8)) * .0, tab: -1 };
     const tp = secs.tabs && vis(secs.tabs) ? prog(secs.tabs) : -1;
     if (tp >= 0 && secs.tabs.getBoundingClientRect().top < Hh * .3 && secs.tabs.getBoundingClientRect().bottom > Hh * .7) {
       const k = 6, a = Math.min(k - 1, Math.floor(tp * k));
-      return { x: mob ? 0 : (a % 2 ? .55 : -.45) * 0, y: mob ? -.3 : -.12, sc: mob ? .85 : 1.0, ry: a * .75 + .2, op: 1, tab: a };
+      return { x: mob ? 0 : (a % 2 ? .25 : -.25) * 0, y: mob ? -.35 : -.42, sc: mob ? 1.0 : 1.5, ry: -.45 + a * .18, op: 1, tab: a };
     }
     const wp = secs.why && vis(secs.why) ? prog(secs.why) : -1;
     if (wp >= 0 && secs.why.getBoundingClientRect().top < Hh * .3 && secs.why.getBoundingClientRect().bottom > Hh * .7) {
       const b = Math.min(2, Math.floor(wp * 3));
-      return { x: mob ? 0 : (b >= 1 ? -.9 : -.9) , y: -.1, sc: mob ? .8 : .95, ry: .6 + b * .5, op: 1, tab: 10 + b };
+      return { x: mob ? 0 : 1.15, y: -.15, sc: mob ? .8 : 1.15, ry: .6 + b * .5, op: 1, tab: 10 + b };
     }
     return { op: 0 };
   }
