@@ -8,13 +8,13 @@ from html import escape as e
 TOT = json.loads((Path(__file__).parent / "totales.json").read_text())
 
 L = {
-    "kick": ("Neuroscience Lab", "Neuroscience Lab", "Neuroscience Lab"),
+    "kick": ("Neuroscience Lab · For researchers", "Neuroscience Lab · Para investigadores", "Neuroscience Lab · Untuk peneliti"),
     "h1a": ("Know what people think,", "Saber qué piensa la gente,", "Tahu apa yang dipikirkan orang,"),
     "h1b": ("in the age of the algorithm.", "en la era del algoritmo.", "di era algoritma."),
     "lead": ("Philosophy used to happen in the agora. Now it happens on air and in feeds. The laboratory reads the values, moral narratives and arguments of contemporary voices, and the researcher checks every reading.",
              "La filosofía ocurría en el ágora. Ahora ocurre en el aire y en las redes. El laboratorio lee los valores, las narrativas morales y los argumentos de las voces de hoy, y el investigador comprueba cada lectura.",
              "Dulu filsafat terjadi di agora. Kini ia terjadi di udara dan di umpan media. Laboratorium membaca nilai, narasi moral, dan argumen suara masa kini, dan peneliti memeriksa setiap bacaan."),
-    "cta": ("Open the platform", "Abrir la plataforma", "Buka platform"),
+    "cta": ("Use it in your research", "Úsalo en tu investigación", "Gunakan untuk penelitianmu"),
     "st1": ("radio stations listed", "emisoras de radio listadas", "stasiun radio tercatat"),
     "st2": ("TV channels listed", "canales de TV listados", "kanal TV tercatat"),
     "st3": ("countries covered", "países cubiertos", "negara tercakup"),
@@ -41,9 +41,9 @@ L = {
     "w3p": ("How it is made to feel. Classifications are validated against human annotators and the rules are published, so any reader can verify them.",
             "Cómo se hace sentir. Las clasificaciones se validan con anotadores humanos y las reglas son públicas, de modo que cualquier lector puede verificarlas.",
             "Bagaimana hal itu dibuat terasa. Klasifikasi divalidasi dengan penganotasi manusia dan aturannya dipublikasikan, sehingga setiap pembaca dapat memeriksanya."),
-    "end_h": ("Ready to read the conversation of our time?", "¿Listo para leer la conversación de nuestro tiempo?", "Siap membaca percakapan zaman kita?"),
-    "end_p": ("Start free: one source and one hour of listening per week.", "Empieza gratis: un medio y una hora de escucha por semana.", "Mulai gratis: satu sumber dan satu jam pemantauan per minggu."),
-    "mail": ("Write to us", "Escríbenos", "Hubungi kami"),
+    "end_h": ("Research the conversation of our time.", "Investiga la conversación de nuestro tiempo.", "Teliti percakapan zaman kita."),
+    "end_p": ("The Neuroscience Lab is the research side of Zonorah, the audience-intelligence platform for media and advertising teams. Researchers use the same open instrument: write to us about data, validation and collaboration.", "El Neuroscience Lab es el lado de investigación de Zonorah, la plataforma de inteligencia de audiencias para equipos de medios y publicidad. Los investigadores usan el mismo instrumento abierto: escríbenos para datos, validación y colaboración.", "Neuroscience Lab adalah sisi riset Zonorah, platform intelijen audiens untuk tim media dan periklanan. Peneliti memakai instrumen terbuka yang sama: hubungi kami untuk data, validasi, dan kolaborasi."),
+    "mail": ("Contact the lab", "Contacta al laboratorio", "Hubungi laboratorium"),
     "nav_cta": ("Get access", "Obtener acceso", "Dapatkan akses"),
 }
 
@@ -128,7 +128,7 @@ def render(lang, x, head, ruta, app, LAB_URL, EMAIL, FILAS, script_idioma):
 <section class="nh" aria-labelledby="nT"><div class="ngrid" aria-hidden="true"></div>
  <div class="nh-in"><p class="eb nr">{e(t("kick"))}</p>
   <h1 id="nT"><span class="nl"><span>{e(t("h1a"))}</span></span><span class="nl r"><span><em>{e(t("h1b"))}</em></span></span></h1>
-  <div class="nh-c nr"><p>{e(t("lead"))}</p><a class="btn pri" href="{plat}">{e(t("cta"))}{flecha}</a></div>
+  <div class="nh-c nr"><p>{e(t("lead"))}</p><a class="btn pri" href="{ruta(lang, "studies")}">{e(t("cta"))}{flecha}</a></div>
   <div class="nh-s" aria-hidden="true">{busto(0)}</div></div>
  <div class="nstats" id="nstats">{sh}</div></section>
 <section class="mq nmq" aria-hidden="true"><div class="mq-row"><div class="mq-track">{fuentes}</div></div></section>
@@ -138,7 +138,7 @@ def render(lang, x, head, ruta, app, LAB_URL, EMAIL, FILAS, script_idioma):
 <section class="nwhy" id="nwhy" aria-labelledby="wH"><div class="nwhy-st"><h2 id="wH" class="nwhy-h">{e(t("w_h"))}</h2>
  <div class="nwhy-g"><div class="nwhy-s" aria-hidden="true">{busto(1)}{busto(4).replace('class="bust"', 'class="bust b2"')}</div><div class="nwhy-l">{ww}</div></div></div></section>
 <section class="nend"><div class="nend-w" aria-hidden="true">Zonorah</div><div class="nend-c"><h2>{e(t("end_h"))}</h2><p>{e(t("end_p"))}</p>
- <div class="ctas"><a class="btn pri" href="{plat}">{e(x["hero_cta1"])}{flecha}</a><a class="btn" href="mailto:{EMAIL}">{e(t("mail"))}</a></div></div></section>
+ <div class="ctas"><a class="btn pri" href="mailto:{EMAIL}">{e(t("mail"))}{flecha}</a><a class="btn" href="{plat}">{e(x["hero_cta1"])}</a></div></div></section>
 </main>
 <footer><div class="fin"><a class="brand" href="{ruta(lang, "home")}">Zonorah<i></i></a><div class="fl">{foot}</div><a href="mailto:{EMAIL}">{EMAIL}</a><span>© 2026 Zonorah · {e(x["updated"])} {e(x.get("_fecha", ""))}</span></div></footer>
 <script defer src="/map/nlab.js?v=2"></script>
