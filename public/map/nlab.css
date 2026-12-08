@@ -79,3 +79,5 @@
 .btn{position:relative;overflow:hidden;isolation:isolate}
 .btn::before{content:"";position:absolute;inset:0;background:#fff;transform:translateY(101%);transition:transform .45s cubic-bezier(.625,.05,0,1);z-index:-1}
 .btn:hover::before{transform:none}.btn:hover{color:#0A1208}
+
+.bust.photo{object-fit:contain;object-position:center bottom}

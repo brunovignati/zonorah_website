@@ -82,6 +82,15 @@ def _tone(c1, c2):
     return f'<stop offset="0" stop-color="{c1}"/><stop offset="1" stop-color="{c2}"/>'
 
 
+def imagen(slot: str, v: int) -> str:
+    """Imagen real si existe en public/map/lab/<slot>.(webp|png|avif|jpg) (mármol con recorte transparente); si no, el busto SVG."""
+    base = Path(__file__).parent.parent / "public" / "map" / "lab"
+    for ext in ("webp", "avif", "png", "jpg"):
+        if (base / f"{slot}.{ext}").exists():
+            return f'<img class="bust photo" src="/map/lab/{slot}.{ext}" alt="" loading="lazy" decoding="async">'
+    return busto(v)
+
+
 def busto(v: int) -> str:
     """Un busto de mármol (SVG propio) con un accesorio lima distinto en cada variante: auriculares, laurel, rollo, antorcha…"""
     uid = f"m{v}"
@@ -131,7 +140,7 @@ def render(lang, x, head, ruta, app, LAB_URL, EMAIL, FILAS, script_idioma):
                 (f'<p class="tab-ex">{e(ex)}</p>' if ex else ""))
         tl = "".join(f'<span class="tl"><span>{e(w)}</span></span>' for w in lines)
         tabs += (f'<div class="tab" data-i="{n}"><h3 class="tab-t">{tl}</h3><div class="tab-c"><h4>{e(x[pre + "h"])}</h4><p>{e(first)}</p>{link}</div>'
-                 f'<div class="tab-s">{busto(n)}</div></div>')
+                 f'<div class="tab-s">{imagen(f"tab{n}", n)}</div></div>')
         navt += f'<button class="tn" type="button" data-i="{n}"><span>{e(x[pre + "m"])}</span><i><b></b></i></button>'
     stats = [(TOT["r"], "st1"), (TOT["t"], "st2"), (TOT["c"], "st3")]
     sh = "".join(f'<div class="nstat"><b data-n="{v}">0</b><span>{e(t(k))}</span></div>' for v, k in stats)
@@ -159,14 +168,14 @@ def render(lang, x, head, ruta, app, LAB_URL, EMAIL, FILAS, script_idioma):
  <div class="nh-in"><p class="eb nr">{e(t("kick"))}</p>
   <h1 id="nT"><span class="nl"><span>{e(t("h1a"))}</span></span><span class="nl r"><span><em>{e(t("h1b"))}</em></span></span></h1>
   <div class="nh-c nr"><p>{e(t("lead"))}</p><a class="btn pri" href="{ruta(lang, "studies")}">{e(t("cta"))}{flecha}</a></div>
-  <div class="nh-s" aria-hidden="true">{busto(0)}</div></div>
+  <div class="nh-s" aria-hidden="true">{imagen("hero", 0)}</div></div>
  <div class="nstats" id="nstats">{sh}</div></section>
 <section class="mq nmq" aria-hidden="true"><div class="mq-row"><div class="mq-track">{fuentes}</div></div></section>
 <section class="nfill" id="nfill" aria-label="{e(t("f1"))} {e(t("f2"))} {e(t("f3"))}"><div class="nfill-st">{"".join(f'<p class="nfl" aria-hidden="true"><span class="b">{e(t(k))}</span><span class="f">{e(t(k))}</span></p>' for k in ("f1","f2","f3"))}</div></section>
 <section class="nval" aria-labelledby="vH"><p class="eb">{e(t("val_k"))}</p><h2 id="vH" class="sr">{e(t("val"))}</h2><p class="nval-t" id="nval">{words}</p></section>
 <section class="ntabs" id="ntabs" aria-label="{e(x["rs_h"])}"><div class="ntabs-st"><div class="ngrid" aria-hidden="true"></div>{tabs}<div class="tnav">{navt}</div></div></section>
 <section class="nwhy" id="nwhy" aria-labelledby="wH"><div class="nwhy-st"><h2 id="wH" class="nwhy-h">{e(t("w_h"))}</h2>
- <div class="nwhy-g"><div class="nwhy-s" aria-hidden="true">{busto(1)}{busto(4).replace('class="bust"', 'class="bust b2"')}</div><div class="nwhy-l">{ww}</div></div></div></section>
+ <div class="nwhy-g"><div class="nwhy-s" aria-hidden="true">{imagen("why1", 1)}{imagen("why2", 4).replace('class="bust', 'class="bust b2', 1)}</div><div class="nwhy-l">{ww}</div></div></div></section>
 <section class="nend"><div class="nend-w" aria-hidden="true">Zonorah</div><div class="nend-c"><h2>{e(t("end_h"))}</h2><p>{e(t("end_p"))}</p>
  <div class="ctas"><a class="btn pri" href="mailto:{EMAIL}">{e(t("mail"))}{flecha}</a><a class="btn" href="{plat}">{e(x["hero_cta1"])}</a></div></div></section>
 </main>
