@@ -137,7 +137,7 @@ def render(lang, x, head, ruta, app, LAB_URL, EMAIL, FILAS, script_idioma):
     sh = "".join(f'<div class="nstat"><b data-n="{v}">0</b><span>{e(t(k))}</span></div>' for v, k in stats)
     words = "".join(f"<span>{e(w)}</span> " for w in t("val_t").replace("{C}", fmt(TOT["c"])).split())
     fuentes = "".join(f'<span>{e(s)}</span><i></i>' for s in (x["rr4m"], x["rr5m"], x["rr6m"], "Moral narratives", "Radio Browser", "iptv-org")) * 3
-    ww = "".join(f'<div class="wi" data-i="{n}"><p class="wn">( {n} )</p><h3>{e(t(f"w{n}"))}</h3><p class="wp">{e(t(f"w{n}p"))}</p></div>' for n in (1, 2, 3))
+    ww = "".join(f'<div class="wi" data-i="{n}"><h3>{e(t(f"w{n}"))}</h3><p class="wp">{e(t(f"w{n}p"))}</p></div>' for n in (1, 2, 3))
     foot = "".join(f'<a href="{ruta(lang, d)}">{e(x["pg_" + d])}</a>' for d in ("research", "studies", "privacy", "terms"))
     return f"""<!doctype html>
 <html lang="{lang}" class="open">
