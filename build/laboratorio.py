@@ -190,7 +190,7 @@ def render(lang, x, head, ruta, app, LAB_URL, EMAIL, FILAS, script_idioma, pg="r
         a, b = out.index("<main>") + 6, out.index("</main>")
         out = out[:a] + "\n" + cuerpo + "\n" + out[b:]
         out = out.replace('<script defer src="/map/nlab.js?v=3"></script>', '<script defer src="/map/nrep.js?v=2"></script>')
-        out = out.replace('<link rel="stylesheet" href="/map/nlab.css?v=3">', '<link rel="stylesheet" href="/map/nlab.css?v=3"><link rel="stylesheet" href="/map/nrep.css?v=5">')
+        out = out.replace('<link rel="stylesheet" href="/map/nlab.css?v=3">', '<link rel="stylesheet" href="/map/nlab.css?v=3"><link rel="stylesheet" href="/map/nrep.css?v=6">')
         out = out.replace('<body class="nlab">', '<body class="nlab nrep">')
         out = out.replace('<script type="importmap">{"imports":{"three":"/map/vendor/three.module.min.js"}}</script>\n<script type="module" src="/map/n3d.js?v=2"></script>\n', '')
     return out

@@ -103,9 +103,9 @@ def formulario(lang, x, SECTORES, app):
     msgs = e(__import__("json").dumps({k: t(k) for k in ("send", "sending", "err")}, ensure_ascii=False), quote=True)
     return (f'<section class="rh"><div class="ngrid" aria-hidden="true"></div><div class="rh-in"><h1><span class="nl"><span>{e(t("h1"))}</span></span></h1></div></section>'
             f'<section class="rf"><form class="rbox" id="repForm" data-lang="{lang}" data-msg="{msgs}" novalidate>'
-            f'<label class="rfl"><span>{e(t("sector"))}</span><select name="sector" required><option value="" selected disabled>{e(t("sector_ph"))}</option>{opts}</select></label>'
-            f'<label class="rfl"><span>{e(t("company"))}</span><input name="empresa" type="text" maxlength="120" placeholder="{e(t("company_ph"))}" autocomplete="organization" required></label>'
-            f'<label class="rfl"><span>{e(t("email"))}</span><input name="correo" type="email" placeholder="{e(t("email_ph"))}" autocomplete="email" required></label>'
+            f'<label class="rfl"><select name="sector" aria-label="{e(t("sector"))}" required><option value="" selected disabled>{e(t("sector_ph"))}</option>{opts}</select></label>'
+            f'<label class="rfl"><input name="empresa" aria-label="{e(t("company"))}" type="text" maxlength="120" placeholder="{e(t("company_ph"))}" autocomplete="organization" required></label>'
+            f'<label class="rfl"><input name="correo" aria-label="{e(t("email"))}" type="email" placeholder="{e(t("email_ph"))}" autocomplete="email" required></label>'
             f'<fieldset class="rfl rfs"><legend>{e(t("lang"))}</legend><div class="rls">{langs}</div></fieldset>'
             f'<input class="rtrap" name="web" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">'
             f'<p class="rerr" id="repErr" role="alert" hidden></p>'
