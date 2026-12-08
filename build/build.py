@@ -255,6 +255,8 @@ def pagina(lang: str, pg: str) -> str:
     # Solo «Zonorah.»: se quitan las líneas «Media Neuroscience» y «Lab.» del titular de la portada.
     rp('      <span class="line"><span class="line-inner">Sintonizados</span></span>\n', '', 1)
     rp('      <span class="line"><span class="line-inner"><em>las 24 horas.</em></span></span>\n', '', 1)
+    # Tercer botón del hero: el mapa mundial de radios, TV y streaming (/world/)
+    rs(r'(<div class="hero-ctas" data-reveal>.*?)(</div>)', lambda m: m.group(1) + '<a class="btn btn-ghost magnetic" href="/world/" data-cursor="Ir">' + {"en": "World map", "es": "Mapa mundial", "id": "Peta dunia"}[lang] + '</a>\n      ' + m.group(2), 1)
     # La frase va ENCIMA del bloque de botones (dentro de él se aplastaba al lado de los botones en móvil).
     rp('<div class="hero-bottom">', f'<p class="lead hero-lead" data-reveal>{e(x["hero_lead"].split(", ", 1)[0])},<span class="lead-g">{e(x["hero_lead"].split(", ", 1)[1])}</span></p>\n      <div class="hero-bottom">', 1)
     rp('href="/datos/planes" data-cursor="Ir">Empieza gratis', f'href="{app("/platform/")}" data-cursor="Ir">{e(x["hero_cta1"])}', 1)
@@ -574,6 +576,7 @@ def main():
         + "".join(f'<xhtml:link rel="alternate" hreflang="{m}" href="{url(m, pg)}"/>' for m in LANGS)
         + f'<xhtml:link rel="alternate" hreflang="x-default" href="{url("en", pg)}"/></url>\n'
         for pg in PAGINAS for l in LANGS)
+    urls += f"<url><loc>{SITE}/world/</loc><lastmod>{UPDATED}</lastmod></url>\n"
     urls += "".join(f"<url><loc>{SITE}/platform/{p}</loc><lastmod>{UPDATED}</lastmod></url>\n" for p in PLATAFORMA_PUBLICA)
     escribir(PUBLIC / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
              'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + urls + "</urlset>\n")
