@@ -239,6 +239,10 @@ def a_h1(seccion: str, ident: str) -> str:
 # ---------------------------------------------------------------- la página
 def pagina(lang: str, pg: str) -> str:
     x = textos(lang)
+    if pg == "home":   # la portada es una página propia (mapa 3D con capítulos), no sale de la plantilla
+        import portada
+        return portada.render(lang, dict(x, _fecha=fecha_larga(lang)), head_nuevo(lang, pg, x), ruta,
+                              lambda r: r + ("&" if "?" in r else "?") + f"lang={lang}", LAB_URL, EMAIL, FILAS, script_idioma)
     p = Plantilla(PLANTILLA)
     rp, rs = p.rp, p.re_sub
     ll = f"lang={lang}"
