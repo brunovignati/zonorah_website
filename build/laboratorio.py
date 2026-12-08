@@ -157,7 +157,7 @@ def render(lang, x, head, ruta, app, LAB_URL, EMAIL, FILAS, script_idioma, pg="r
 {script_idioma(lang, x)}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/map/portada.css?v=4"><link rel="stylesheet" href="/map/nlab.css?v=2">
+<link rel="stylesheet" href="/map/portada.css?v=4"><link rel="stylesheet" href="/map/nlab.css?v=3">
 </head>
 <body class="nlab">
 <header id="hdr"><a class="brand" href="{ruta(lang, "home")}" aria-label="Zonorah">Zonorah<i></i></a>
@@ -180,14 +180,17 @@ def render(lang, x, head, ruta, app, LAB_URL, EMAIL, FILAS, script_idioma, pg="r
  <div class="ctas"><a class="btn pri" href="mailto:{EMAIL}">{e(t("mail"))}{flecha}</a><a class="btn" href="{plat}">{e(x["hero_cta1"])}</a></div></div></section>
 </main>
 <footer><div class="fin"><a class="brand" href="{ruta(lang, "home")}">Zonorah<i></i></a><div class="fl">{foot}</div><a href="mailto:{EMAIL}">{EMAIL}</a><span>© 2026 Zonorah · {e(x["updated"])} {e(x.get("_fecha", ""))}</span></div></footer>
-<script defer src="/map/nlab.js?v=2"></script>
+<script defer src="/map/nlab.js?v=3"></script>
+<script type="importmap">{{"imports":{{"three":"/map/vendor/three.module.min.js"}}}}</script>
+<script type="module" src="/map/n3d.js?v=2"></script>
 </body>
 </html>
 """
     if cuerpo is not None:   # otra página con el mismo marco (cabecera, pie, estilos)
         a, b = out.index("<main>") + 6, out.index("</main>")
         out = out[:a] + "\n" + cuerpo + "\n" + out[b:]
-        out = out.replace('<script defer src="/map/nlab.js?v=2"></script>', '<script defer src="/map/nrep.js?v=2"></script>')
-        out = out.replace('<link rel="stylesheet" href="/map/nlab.css?v=2">', '<link rel="stylesheet" href="/map/nlab.css?v=2"><link rel="stylesheet" href="/map/nrep.css?v=3">')
+        out = out.replace('<script defer src="/map/nlab.js?v=3"></script>', '<script defer src="/map/nrep.js?v=2"></script>')
+        out = out.replace('<link rel="stylesheet" href="/map/nlab.css?v=3">', '<link rel="stylesheet" href="/map/nlab.css?v=3"><link rel="stylesheet" href="/map/nrep.css?v=3">')
         out = out.replace('<body class="nlab">', '<body class="nlab nrep">')
+        out = out.replace('<script type="importmap">{"imports":{"three":"/map/vendor/three.module.min.js"}}</script>\n<script type="module" src="/map/n3d.js?v=2"></script>\n', '')
     return out
