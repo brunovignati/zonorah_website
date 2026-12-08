@@ -43,42 +43,6 @@ Sample studies →
 3. Code. The text is searched for the words each study uses, including their variants. Every passage that matches is entered on a fixed form: who speaks, the role of the person or cause, topic, tone, framing, and whether the claim has evidence or is rumour.
 4. Report. The public figures are minutes on air per 100 hours recorded. Inside the panel, reports are generated automatically. Each paid plan adds a custom report, designed with the subscriber and delivered as a PDF by email on a schedule the subscriber chooses.
 
-## Method
-
-https://zonorah.com/method/
-
-These limits apply to every published figure.
-
-### Limit 1: Transcription errors
-
-The speech-recognition program mishears names, acronyms and brands. A misheard word is not counted, so figures tend to be low.
-
-Try several spellings of the same name
-
-### Limit 2: Recorded hours only
-
-A station that was not recorded at some hour tells nothing about what it broadcast then. Absence from the recording does not mean it was not said.
-
-The coverage table shows what is recorded
-
-### Limit 3: Music and advertising
-
-Recorded minutes include songs and adverts. A word inside an advert is counted.
-
-### Limit 4: Comparing stations
-
-A music station and a news station cannot be compared directly. Compare stations of the same type, or the same word over time.
-
-### Limit 5: Rounding and hidden figures
-
-Public figures are rounded to multiples of 5 and hidden below 3 minutes. With exact low figures, someone could tell whether a named person was mentioned at a given moment. Totals may not add up exactly.
-
-### Citing: Citing a figure
-
-Cite the permanent link of the comparison and the date it was consulted. Figures change when recordings are added.
-
-Zonorah (2026). Minutes on air per 100 hours recorded. Consulted [date], terms: [terms]. [link to the comparison]
-
 ## Neuroscience Lab
 
 https://zonorah.com/neuroscience-lab/

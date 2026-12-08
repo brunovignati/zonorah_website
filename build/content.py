@@ -24,11 +24,11 @@ LOCALES = {"en": "en_US", "es": "es_PE", "id": "id_ID"}
 NOMBRES = {"en": "English", "es": "Español", "id": "Bahasa Indonesia"}
 
 # Páginas: una URL por tema e idioma. «home» es la raíz de cada idioma.
-PAGINAS = ("home", "method", "research", "data", "studies", "privacy", "terms")
+PAGINAS = ("home", "research", "data", "studies", "privacy", "terms")
 SLUGS = {
-    "en": {"home": "", "method": "method", "research": "neuroscience-lab", "data": "data", "studies": "studies", "privacy": "privacy", "terms": "terms"},
-    "es": {"home": "", "method": "metodo", "research": "neuroscience-lab", "data": "datos-abiertos", "studies": "estudios", "privacy": "privacidad", "terms": "terminos"},
-    "id": {"home": "", "method": "metode", "research": "neuroscience-lab", "data": "data", "studies": "studi", "privacy": "privasi", "terms": "ketentuan"},
+    "en": {"home": "", "research": "neuroscience-lab", "data": "data", "studies": "studies", "privacy": "privacy", "terms": "terms"},
+    "es": {"home": "", "research": "neuroscience-lab", "data": "datos-abiertos", "studies": "estudios", "privacy": "privacidad", "terms": "terminos"},
+    "id": {"home": "", "research": "neuroscience-lab", "data": "data", "studies": "studi", "privacy": "privasi", "terms": "ketentuan"},
 }
 PREFIJO = {"en": "", "es": "es/", "id": "id/"}
 
@@ -63,7 +63,7 @@ FILAS = {
     "terms": ("tm1", "tm2", "tm3", "tm4", "tm5", "tm6", "tm7"),
 }
 # En portada cada fila es un enlace a su página.
-ENLACE_FILA = {"hr1": "method", "hr2": "research", "hr3": "data", "hr4": "studies"}
+ENLACE_FILA = {"hr2": "research", "hr3": "data", "hr4": "studies"}
 
 # clave: (en, es, id)
 T = {

@@ -2,7 +2,7 @@
 
 Cada respuesta repite lo que ya dicen las demás páginas; si cambia allí, hay que cambiarla aquí.
 """
-FAQ_PAGINAS = ("home", "method", "data")
+FAQ_PAGINAS = ("studies",)
 TITULO = {"en": "Frequently asked questions", "es": "Preguntas frecuentes", "id": "Pertanyaan umum"}
 
 FAQ = {

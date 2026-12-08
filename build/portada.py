@@ -67,7 +67,7 @@ def render(lang: str, x: dict, head: str, ruta, app, LAB_URL: str, EMAIL: str, F
     i = {"en": 0, "es": 1, "id": 2}[lang]
     fmt = lambda n: f"{n:,}".replace(",", "," if lang == "en" else ".")  # noqa: E731
     t = lambda k: P[k][i].replace("{R}", fmt(TOT["r"])).replace("{T}", fmt(TOT["t"])).replace("{S}", fmt(TOT["s"]))  # noqa: E731
-    nav = [(ruta(lang, d), x["pg_" + d]) for d in ("method", "research", "data", "studies")] + [(app("/platform/"), x["n_chat"])]
+    nav = [(ruta(lang, d), x["pg_" + d]) for d in ("research", "data", "studies")] + [(app("/platform/"), x["n_chat"])]
     navh = "".join(f'<a href="{h}">{e(n)}</a>' for h, n in nav)
     langs = "".join(f'<a href="{ruta(l, "home")}"{" aria-current=true" if l == lang else ""} hreflang="{l}">{l.upper()}</a>' for l in ("en", "es", "id"))
     flecha = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
@@ -84,7 +84,7 @@ def render(lang: str, x: dict, head: str, ruta, app, LAB_URL: str, EMAIL: str, F
     sl = "".join(f'<div class="st st{n}"><b data-n="{v}">{fmt(v)}</b><h3>{e(t(a))}</h3><p>{e(t(b))}</p></div>' for n, (v, a, b) in enumerate(stats, 1))
     fuentes = "".join(f'<span>{e(s)}</span><i></i>' for s in ("Radio Browser", "iptv-org", "Natural Earth", "Pluto TV", "XITE", "Rakuten TV")) * 3
     campos = "".join(f'<span>{e(s)}</span><i></i>' for s in FIELDS) * 4
-    foot = "".join(f'<a href="{ruta(lang, d)}">{e(x["pg_" + d])}</a>' for d in ("method", "research", "data", "studies", "privacy", "terms"))
+    foot = "".join(f'<a href="{ruta(lang, d)}">{e(x["pg_" + d])}</a>' for d in ("research", "data", "studies", "privacy", "terms"))
     strs = {k: P[k][i] for k in P if k.startswith(("pn_",))}
     cfg = json.dumps({"lang": lang, "t": strs, "lima": [-77.04, -12.05]}, ensure_ascii=False)
     return f"""<!doctype html>
@@ -114,7 +114,7 @@ def render(lang: str, x: dict, head: str, ruta, app, LAB_URL: str, EMAIL: str, F
   <div class="ch hero" data-a="-1" data-b=".1">
     <p class="eb rv">{e(t("eyebrow"))}</p>
     <h1><span class="ln"><span>{e(t("h1a"))}</span></span><span class="ln"><span><em>{e(t("h1b"))}</em></span></span></h1>
-    <div class="ctas rv"><a class="btn pri" href="{plat}">{e(x["hero_cta1"])}{flecha}</a><a class="btn" href="#story" data-go=".16">{e(t("cta_map"))}</a><a class="btn" href="{ruta(lang, "method")}">{e(t("cta_how"))}</a></div>
+    <div class="ctas rv"><a class="btn pri" href="{plat}">{e(x["hero_cta1"])}{flecha}</a><a class="btn" href="#story" data-go=".16">{e(t("cta_map"))}</a><a class="btn" href="{ruta(lang, "studies")}">{e(t("cta_how"))}</a></div>
     <p class="note rv">{e(t("hero_note"))}</p>
   </div>
   <div class="ch" data-a=".105" data-b=".255"><p class="eb">{e(t("c1e"))}</p><h2>{t("c1h")}</h2><p class="lead">{e(t("c1p"))}</p></div>
@@ -141,7 +141,7 @@ def render(lang: str, x: dict, head: str, ruta, app, LAB_URL: str, EMAIL: str, F
 
 <section id="platform" class="plat" aria-labelledby="pH">
  <div class="pstage"><div class="phead"><span class="hz"></span><p class="eb rv">{e(t("p_e"))}</p><h2 id="pH" class="rv">{t("p_h")}</h2><p class="lead rv">{e(t("p_i"))}</p>
-  <div class="ctas rv"><a class="btn pri" href="{plat}">{e(x["hero_cta1"])}{flecha}</a><a class="btn" href="{ruta(lang, "method")}">{e(t("cta_how"))}</a></div></div>
+  <div class="ctas rv"><a class="btn pri" href="{plat}">{e(x["hero_cta1"])}{flecha}</a><a class="btn" href="{ruta(lang, "studies")}">{e(t("cta_how"))}</a></div></div>
   <div class="pcards" id="pcards">{steps}</div></div>
 </section>
 
