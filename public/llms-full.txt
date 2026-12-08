@@ -4,7 +4,7 @@
 
 Last updated: 2026-11-24
 
-Zonorah is an instrument for observing broadcast media, developed for academic research. The Media Neuroscience Lab that bears its name now offers it to the public by subscription.
+What world think, turned into data.
 
 ## Home
 

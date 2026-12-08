@@ -144,9 +144,9 @@ T = {
     # ---- portada: hero
     "h1a": ("Zonorah.",) * 3, "h1b": ("Media Neuroscience",) * 3, "h1c": ("Lab.",) * 3,
     "hero_lead": (
-        "Zonorah is an instrument for observing broadcast media, developed for academic research. The Media Neuroscience Lab that bears its name now offers it to the public by subscription.",
-        "Zonorah es un instrumento de observación de los medios de difusión, desarrollado para la investigación académica. El Media Neuroscience Lab que lleva su nombre lo ofrece ahora al público por suscripción.",
-        "Zonorah adalah instrumen pengamatan media siaran yang dikembangkan untuk riset akademik. Media Neuroscience Lab yang memakai namanya kini menawarkannya kepada publik lewat langganan."),
+        "What world think, turned into data.",
+        "Lo que piensa el mundo, convertido en datos.",
+        "Apa yang dipikirkan dunia, menjadi data."),
     "hero_cta1": (
         "Open the platform",
         "Abrir la plataforma",
