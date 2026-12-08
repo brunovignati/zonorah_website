@@ -115,13 +115,12 @@ def render(lang: str, x: dict, head: str, ruta, app, LAB_URL: str, EMAIL: str, F
     <p class="eb rv">{e(t("eyebrow"))}</p>
     <h1><span class="ln"><span>{e(t("h1a"))}</span></span><span class="ln"><span><em>{e(t("h1b"))}</em></span></span></h1>
     <div class="ctas rv"><a class="btn pri" href="{plat}">{e(x["hero_cta1"])}{flecha}</a><a class="btn" href="#story" data-go=".16">{e(t("cta_map"))}</a><a class="btn" href="{ruta(lang, "studies")}">{e(t("cta_how"))}</a></div>
-    <p class="note rv">{e(t("hero_note"))}</p>
   </div>
-  <div class="ch" data-a=".105" data-b=".255"><p class="eb">{e(t("c1e"))}</p><h2>{t("c1h")}</h2><p class="lead">{e(t("c1p"))}</p></div>
-  <div class="ch" data-a=".275" data-b=".415"><p class="eb">{e(t("c2e"))}</p><h2>{t("c2h")}</h2><p class="lead">{e(t("c2p"))}</p></div>
-  <div class="ch" data-a=".435" data-b=".575"><p class="eb">{e(t("c3e"))}</p><h2>{t("c3h")}</h2><p class="lead">{e(t("c3p"))}</p></div>
-  <div class="ch" data-a=".595" data-b=".735"><p class="eb">{e(t("c4e"))}</p><h2>{t("c4h")}</h2><p class="lead">{e(t("c4p"))}</p><p class="side">{e(t("c4n"))}</p></div>
-  <div class="ch" data-a=".755" data-b=".905"><p class="eb">{e(t("c5e"))}</p><h2>{t("c5h")}</h2><p class="lead">{e(t("c5p"))}</p><a class="lnk" href="{plat}">{e(t("c5l"))}</a></div>
+  <div class="ch" data-a=".105" data-b=".255"><h2>{t("c1h")}</h2><p class="lead">{e(t("c1p"))}</p></div>
+  <div class="ch" data-a=".275" data-b=".415"><h2>{t("c2h")}</h2><p class="lead">{e(t("c2p"))}</p></div>
+  <div class="ch" data-a=".435" data-b=".575"><h2>{t("c3h")}</h2><p class="lead">{e(t("c3p"))}</p></div>
+  <div class="ch" data-a=".595" data-b=".735"><h2>{t("c4h")}</h2><p class="lead">{e(t("c4p"))}</p><p class="side">{e(t("c4n"))}</p></div>
+  <div class="ch" data-a=".755" data-b=".905"><h2>{t("c5h")}</h2><p class="lead">{e(t("c5p"))}</p><a class="lnk" href="{plat}">{e(t("c5l"))}</a></div>
   <svg class="wire" id="wire" aria-hidden="true"><line x1="0" y1="0" x2="0" y2="0"/><circle r="9"/><circle r="3" class="fill"/></svg>
   <aside class="panel" id="panel" aria-hidden="true"><div class="pbox"><p class="pt"><span>{e(t("pn_t"))}</span><em>{e(t("pn_i"))}</em></p>
    <p class="pw"><i></i>{e(t("pn_w"))}</p>

@@ -242,11 +242,15 @@ def pagina(lang: str, pg: str) -> str:
     if pg == "home":   # la portada es una página propia (mapa 3D con capítulos), no sale de la plantilla
         import portada
         return portada.render(lang, dict(x, _fecha=fecha_larga(lang)), head_nuevo(lang, pg, x), ruta,
-                              lambda r: r + ("&" if "?" in r else "?") + f"lang={lang}", LAB_URL, EMAIL, FILAS, script_idioma)
+                              lambda r: r if lang == "en" else r + ("&" if "?" in r else "?") + f"lang={lang}", LAB_URL, EMAIL, FILAS, script_idioma)
+    if pg == "research":   # Neuroscience Lab: página propia, como la portada
+        import laboratorio
+        return laboratorio.render(lang, dict(x, _fecha=fecha_larga(lang)), head_nuevo(lang, pg, x), ruta,
+                                  lambda r: r if lang == "en" else r + ("&" if "?" in r else "?") + f"lang={lang}", LAB_URL, EMAIL, FILAS, script_idioma)
     p = Plantilla(PLANTILLA)
     rp, rs = p.rp, p.re_sub
-    ll = f"lang={lang}"
-    app = lambda r: r + ("&" if "?" in r else "?") + ll  # noqa: E731
+    ll = "" if lang == "en" else f"lang={lang}"   # el inglés es el idioma por omisión: las URL no llevan ?lang=en
+    app = lambda r: r if not ll else r + ("&" if "?" in r else "?") + ll  # noqa: E731
     data_precios = ruta(lang, "studies") + "#precios"
 
     # ---- documento
@@ -502,7 +506,7 @@ def pagina(lang: str, pg: str) -> str:
     p.s = p.s.replace('href="/datos/planes?plan=', 'href="/platform/?plan=').replace('href="/datos/planes"', 'href="/platform/"').replace('href="/datos/', 'href="/platform/')
     p.s = p.s.replace('"/datos/', '"/platform/').replace('/datos/api/sesion', '/platform/api/sesion')
     rs(r'href="(/platform[^"#?]*)(\?[^"#]*)?"',
-       lambda m: m.group(0) if "lang=" in (m.group(2) or "") else f'href="{m.group(1)}{(m.group(2) + "&amp;") if m.group(2) else "?"}{ll}"')
+       lambda m: m.group(0) if (not ll or "lang=" in (m.group(2) or "")) else f'href="{m.group(1)}{(m.group(2) + "&amp;") if m.group(2) else "?"}{ll}"')
     # Los comentarios de edición de la plantilla (en español) no tienen sentido en la página servida.
     rs(r"<!--.*?-->", "")
     # Red de seguridad: un reemplazo que se coma media página debe fallar, no publicarse.

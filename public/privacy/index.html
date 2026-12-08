@@ -872,12 +872,12 @@ try{document.cookie="zonorah_lang=en; path=/; max-age=31536000; SameSite=Lax"}ca
   <nav class="nav-links" aria-label="Main navigation">
     <a href="/neuroscience-lab/">Neuroscience Lab</a>
     <a href="/reports/">Reports</a>
-    <a href="/platform/?lang=en">Platform</a>
+    <a href="/platform/">Platform</a>
   </nav>
   <div class="nav-right">
     <span class="lang" role="group" aria-label="Change language"><a href="/privacy/" hreflang="en" lang="en" data-lang="en" aria-current="true">EN</a><a href="/es/privacidad/" hreflang="es" lang="es" data-lang="es" aria-current="false">ES</a><a href="/id/privasi/" hreflang="id" lang="id" data-lang="id" aria-current="false">ID</a></span>
     <span class="nav-login nav-cuenta" id="navCuenta" aria-live="polite"></span>
-    <a id="navPlanes" class="btn btn-lime btn-nav magnetic" href="/platform/?lang=en" data-cursor="Go">Get access</a>
+    <a id="navPlanes" class="btn btn-lime btn-nav magnetic" href="/platform/" data-cursor="Go">Get access</a>
     <button class="nav-burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
   </div>
   <span class="nav-progress" id="navProgress" aria-hidden="true"></span>
@@ -886,8 +886,8 @@ try{document.cookie="zonorah_lang=en; path=/; max-age=31536000; SameSite=Lax"}ca
   <nav class="menu-links" aria-label="Menu">
     <a href="/neuroscience-lab/">Neuroscience Lab</a>
     <a href="/reports/">Reports</a>
-    <a href="/platform/?lang=en">Platform</a>
-    <a href="/platform/?lang=en" id="menuCuenta" hidden>Sign in / Sign up</a>
+    <a href="/platform/">Platform</a>
+    <a href="/platform/" id="menuCuenta" hidden>Sign in / Sign up</a>
   </nav>
   <div class="menu-foot"><span>hola@zonorah.com</span></div>
 </div>
@@ -951,8 +951,8 @@ try{document.cookie="zonorah_lang=en; path=/; max-age=31536000; SameSite=Lax"}ca
     <div>
       <p class="lead" data-reveal>Enquiries about a custom report, a study for an organisation or a research collaboration should state the topics, the stations or sources and the language of the report. Researchers working on the brain side may also write.</p>
       <div class="demo-actions" data-reveal>
-        <a class="btn btn-lime magnetic" href="/platform/?lang=en" data-cursor="Go">Open the platform<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="btn btn-ghost magnetic" href="/platform/?lang=en">Get access</a>
+        <a class="btn btn-lime magnetic" href="/platform/" data-cursor="Go">Open the platform<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost magnetic" href="/platform/">Get access</a>
       </div>
       
       <form class="demo-form" id="demoForm" action="mailto:hola@zonorah.com" method="get" data-reveal>
@@ -1344,7 +1344,7 @@ try{document.cookie="zonorah_lang=en; path=/; max-age=31536000; SameSite=Lax"}ca
     if (!estado || !estado.login_activo) { caja.innerHTML = ""; menu.hidden = true; return; }
     const u = estado.usuario;
     if (u) {
-      caja.innerHTML = `<a href="/platform/?lang=en" title="${esc(u.correo)}">${esc(u.nombre || u.correo)}</a> · <button type="button" data-cuenta="salir">${esc(zt("Salir"))}</button>`;
+      caja.innerHTML = `<a href="/platform/" title="${esc(u.correo)}">${esc(u.nombre || u.correo)}</a> · <button type="button" data-cuenta="salir">${esc(zt("Salir"))}</button>`;
       menu.textContent = `${u.nombre || u.correo}${zt(" · ir al chat")}`; menu.href = "/platform/"; delete menu.dataset.cuenta;
     } else {
       caja.innerHTML = `<button type="button" data-cuenta="entrar">${esc(zt("Iniciar sesión / Registrarse"))}</button>`;
