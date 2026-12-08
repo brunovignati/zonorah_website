@@ -30,11 +30,11 @@ The instrument itself. It compares words by station and day, exports tables and 
 
 The instrument →
 
-### Sample studies: Ten reports, one per sector
+### Reports: Ten reports, one per sector
 
 PDF reports covering one week in September 2026. They are in Spanish.
 
-Sample studies →
+Reports →
 
 ## How the numbers are made
 
@@ -114,9 +114,9 @@ Every paid plan starts with a 7-day free trial, once per person. A card is requi
 - Intensive: US$ 229 per month at list price, 500 AI questions a day.
 - Newsroom: US$ 429 per month at list price, 2,000 AI questions a day.
 
-## Sample studies
+## Reports
 
-https://zonorah.com/studies/
+https://zonorah.com/reports/
 
 One report per sector, from the week of 2 to 8 September 2026. They are in Spanish.
 

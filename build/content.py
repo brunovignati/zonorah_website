@@ -26,9 +26,9 @@ NOMBRES = {"en": "English", "es": "Español", "id": "Bahasa Indonesia"}
 # Páginas: una URL por tema e idioma. «home» es la raíz de cada idioma.
 PAGINAS = ("home", "research", "data", "studies", "privacy", "terms")
 SLUGS = {
-    "en": {"home": "", "research": "neuroscience-lab", "data": "data", "studies": "studies", "privacy": "privacy", "terms": "terms"},
-    "es": {"home": "", "research": "neuroscience-lab", "data": "datos-abiertos", "studies": "estudios", "privacy": "privacidad", "terms": "terminos"},
-    "id": {"home": "", "research": "neuroscience-lab", "data": "data", "studies": "studi", "privacy": "privasi", "terms": "ketentuan"},
+    "en": {"home": "", "research": "neuroscience-lab", "data": "data", "studies": "reports", "privacy": "privacy", "terms": "terms"},
+    "es": {"home": "", "research": "neuroscience-lab", "data": "datos-abiertos", "studies": "reports", "privacy": "privacidad", "terms": "terminos"},
+    "id": {"home": "", "research": "neuroscience-lab", "data": "data", "studies": "reports", "privacy": "privasi", "terms": "ketentuan"},
 }
 PREFIJO = {"en": "", "es": "es/", "id": "id/"}
 
@@ -98,9 +98,9 @@ T = {
         "Minutes given to a word on radio, television and YouTube, with downloadable tables and an assistant that answers from the transcripts. Free plan and paid subscriptions.",
         "Minutos dedicados a una palabra en radio, televisión y YouTube, con tablas descargables y un asistente que responde a partir de las transcripciones. Plan gratuito y suscripciones de pago.",
         "Menit yang diberikan pada sebuah kata di radio, televisi, dan YouTube, dengan tabel yang dapat diunduh dan asisten yang menjawab berdasarkan transkrip. Paket gratis dan langganan berbayar."),
-    "t_studies": ("Sample studies: ten sector reports | Zonorah",
-                  "Estudios de muestra: diez informes por sector | Zonorah",
-                  "Studi contoh: sepuluh laporan sektor | Zonorah"),
+    "t_studies": ("Reports: ten sector reports | Zonorah",
+                  "Reports: diez informes por sector | Zonorah",
+                  "Reports: sepuluh laporan sektor | Zonorah"),
     "d_studies": ("Ten PDF reports from one week of radio and TV in September 2026, one per sector. The reports are in Spanish.",
                   "Diez informes en PDF de una semana de radio y TV en septiembre de 2026, uno por sector.",
                   "Sepuluh laporan PDF dari satu minggu radio dan TV pada September 2026, satu per sektor. Laporan berbahasa Spanyol."),
@@ -117,7 +117,7 @@ T = {
     "pg_method": ("Method", "Método", "Metode"),
     "pg_research": ("Neuroscience Lab",) * 3,
     "pg_data": ("The instrument", "El instrumento", "Instrumen"),
-    "pg_studies": ("Sample studies", "Estudios de muestra", "Studi contoh"),
+    "pg_studies": ("Reports", "Reports", "Reports"),
     "pg_privacy": ("Privacy", "Privacidad", "Privasi"),
     "pg_terms": ("Terms and refunds", "Términos y reembolsos", "Ketentuan dan pengembalian dana"),
     "updated": ("Last updated", "Actualizado", "Diperbarui"),
@@ -243,7 +243,7 @@ T = {
         "The instrument →",
         "El instrumento →",
         "Instrumen →"),
-    "hr4m": ("Sample studies", "Estudios de muestra", "Studi contoh"),
+    "hr4m": ("Reports", "Reports", "Reports"),
     "hr4h": (
         "Ten reports, one per sector",
         "Diez informes, uno por sector",
@@ -253,9 +253,9 @@ T = {
         "Informes en PDF de una semana de septiembre de 2026.",
         "Laporan PDF dari satu minggu pada September 2026. Berbahasa Spanyol."),
     "hr4x": (
-        "Sample studies →",
-        "Estudios de muestra →",
-        "Studi contoh →"),
+        "Reports →",
+        "Reports →",
+        "Reports →"),
     # ---- método: los cuatro pasos
     "como_h": ("Method", "Método", "Metode"),
     "step": ("Step", "Paso", "Langkah"),
@@ -503,7 +503,7 @@ T = {
         "One report per sector, from the week of 2 to 8 September 2026. They are in Spanish.",
         "Un informe por sector, de la semana del 2 al 8 de septiembre de 2026.",
         "Satu laporan per sektor, dari minggu 2 sampai 8 September 2026. Berbahasa Spanyol."),
-    "inf_h": ("Sample studies", "Estudios de muestra", "Studi contoh"),
+    "inf_h": ("Reports", "Reports", "Reports"),
     "inf_meta": (
         "2 to 8 September 2026 · 29 radio and TV stations · 296 hours of audio · reports in Spanish",
         "2 al 8 de septiembre de 2026 · 29 emisoras de radio y TV · 296 horas de audio",

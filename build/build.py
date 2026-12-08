@@ -9,7 +9,7 @@ Cada reemplazo comprueba que el fragmento original existe, así que si la planti
 voz alta en vez de dejar texto colado. Las páginas se arman con las secciones de la plantilla.
 
 Páginas (ver `content.PAGINAS` y `content.SLUGS`):
-    /  /research/  /data/  /studies/  /privacy/            (inglés)
+    /  /research/  /data/  /reports/  /privacy/            (inglés)
     /es/  /es/metodo/  /es/investigacion/  /es/datos-abiertos/  …    (español)
     /id/  /id/metode/  /id/riset/  /id/data/  …                      (indonesio)
 más 404.html, sitemap.xml, robots.txt, llms.txt y llms-full.txt.
