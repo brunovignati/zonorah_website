@@ -91,7 +91,7 @@ T = {
     "again": ("Download another sector", "Descargar otro sector", "Unduh sektor lain"),
     "err": ("Something went wrong. Try again.", "Algo salió mal. Inténtalo de nuevo.", "Terjadi kesalahan. Coba lagi."),
 }
-IDIOMAS = (("es", "Español"), ("id", "Bahasa Indonesia"))
+IDIOMAS = (("en", "English"), ("es", "Español"), ("id", "Bahasa Indonesia"))
 
 
 def formulario(lang, x, SECTORES, app):
@@ -99,7 +99,7 @@ def formulario(lang, x, SECTORES, app):
     t = lambda k: T[k][i]  # noqa: E731
     idx = {"en": 1, "es": 2, "id": 3}[lang]
     opts = "".join(f'<option value="{e(sec[0])}">{e(sec[idx])}</option>' for sec in SECTORES)
-    langs = "".join(f'<label class="rl"><input type="radio" name="idioma" value="{v}"{" checked" if v == "es" else ""}><span>{n}</span></label>' for v, n in IDIOMAS)
+    langs = "".join(f'<label class="rl"><input type="radio" name="idioma" value="{v}"{" checked" if v == lang else ""}><span>{n}</span></label>' for v, n in IDIOMAS)
     msgs = e(__import__("json").dumps({k: t(k) for k in ("send", "sending", "err")}, ensure_ascii=False), quote=True)
     return (f'<section class="rh"><div class="ngrid" aria-hidden="true"></div><div class="rh-in"><h1><span class="nl"><span>{e(t("h1"))}</span></span></h1></div></section>'
             f'<section class="rf"><form class="rbox" id="repForm" data-lang="{lang}" data-msg="{msgs}" novalidate>'
