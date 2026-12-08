@@ -8,15 +8,13 @@ TOT = json.loads((Path(__file__).parent / "totales.json").read_text())
 
 # clave: (en, es, id)
 P = {
-    "eyebrow": ("Open data · every country · every dial", "Datos abiertos · cada país · cada dial", "Data terbuka · setiap negara · setiap dial"),
     "h1a": ("What world think,", "Lo que piensa el mundo,", "Apa yang dipikirkan dunia,"),
     "h1b": ("turned into data.", "convertido en datos.", "menjadi data."),
     "cta_map": ("Explore the map", "Explorar el mapa", "Jelajahi peta"),
     "cta_how": ("How it works", "Cómo funciona", "Cara kerja"),
-    "hero_note": ("From open directories: Radio Browser and iptv-org. Free plan, no card.", "De directorios abiertos: Radio Browser e iptv-org. Plan gratis, sin tarjeta.", "Dari direktori terbuka: Radio Browser dan iptv-org. Paket gratis, tanpa kartu."),
     "c1e": ("01 · Radio", "01 · Radio", "01 · Radio"),
     "c1h": ("{R} radio stations. <em>Each one a voice.</em>", "{R} emisoras de radio. <em>Cada una, una voz.</em>", "{R} stasiun radio. <em>Masing-masing satu suara.</em>"),
-    "c1p": ("From neighbourhood FM to national networks, in every country with an open directory.", "Del FM de barrio a las redes nacionales, en cada país con un directorio abierto.", "Dari FM lingkungan hingga jaringan nasional, di setiap negara dengan direktori terbuka."),
+    "c1p": ("From neighbourhood FM to national networks, in every country.", "Del FM de barrio a las redes nacionales, en cada país.", "Dari FM lingkungan hingga jaringan nasional, di setiap negara."),
     "c2e": ("02 · Television", "02 · Televisión", "02 · Televisi"),
     "c2h": ("{T} TV channels. <em>The picture beside the voice.</em>", "{T} canales de TV. <em>La imagen junto a la voz.</em>", "{T} kanal TV. <em>Gambar di samping suara.</em>"),
     "c2p": ("Public broadcasters, news, sports, music and children's TV, country by country.", "Televisión pública, noticias, deportes, música e infantiles, país por país.", "Penyiar publik, berita, olahraga, musik dan TV anak, negara demi negara."),
@@ -36,7 +34,6 @@ P = {
     "pn_s": ("Station A", "Emisora A", "Stasiun A"), "pn_s2": ("Station B", "Emisora B", "Stasiun B"), "pn_s3": ("Station C", "Emisora C", "Stasiun C"), "pn_s4": ("Channel D", "Canal D", "Kanal D"),
     "pn_i": ("Illustrative", "Ilustrativo", "Ilustrasi"),
     "fin_t": ("What world think, turned into data.", "Lo que piensa el mundo, convertido en datos.", "Apa yang dipikirkan dunia, menjadi data."),
-    "fin_s": ("Open data: Radio Browser, iptv-org, Natural Earth. Flows are illustrative.", "Datos abiertos: Radio Browser, iptv-org, Natural Earth. Los flujos son ilustrativos.", "Data terbuka: Radio Browser, iptv-org, Natural Earth. Aliran bersifat ilustrasi."),
     # ---- secciones de abajo
     "d_e": ("The data", "Los datos", "Data"),
     "d_h": ("What is on the air, <em>counted.</em>", "Lo que está en el aire, <em>contado.</em>", "Yang mengudara, <em>dihitung.</em>"),
@@ -44,8 +41,6 @@ P = {
     "d2": ("radio stations", "emisoras de radio", "stasiun radio"), "d2p": ("listed by Radio Browser, a community directory of internet radio.", "listadas por Radio Browser, un directorio comunitario de radio por internet.", "tercatat di Radio Browser, direktori komunitas radio internet."),
     "d3": ("TV channels", "canales de TV", "kanal TV"), "d3p": ("from the iptv-org database, open and checked by volunteers.", "de la base de datos de iptv-org, abierta y revisada por voluntarios.", "dari basis data iptv-org, terbuka dan diperiksa relawan."),
     "d4": ("streaming channels", "canales de streaming", "kanal streaming"), "d4p": ("from Pluto TV, XITE and Rakuten TV, the streaming services in that database.", "de Pluto TV, XITE y Rakuten TV, los servicios de streaming de esa base.", "dari Pluto TV, XITE dan Rakuten TV, layanan streaming di basis data itu."),
-    "d_src": ("A snapshot: the directories change every day. Sources: Radio Browser · iptv-org · Natural Earth.", "Una instantánea: los directorios cambian cada día. Fuentes: Radio Browser · iptv-org · Natural Earth.", "Sebuah cuplikan: direktori berubah setiap hari. Sumber: Radio Browser · iptv-org · Natural Earth."),
-    "mq1": ("Built on open data", "Construido sobre datos abiertos", "Dibangun di atas data terbuka"),
     "p_e": ("The platform", "La plataforma", "Platform"),
     "p_h": ("From the broadcast <em>to the number.</em>", "De la emisión <em>al número.</em>", "Dari siaran <em>menjadi angka.</em>"),
     "p_i": ("Four steps, the same for every station: this is how a signal becomes a figure you can check.", "Cuatro pasos, iguales para cada emisora: así se convierte una señal en una cifra que se puede comprobar.", "Empat langkah, sama untuk setiap stasiun: begini sinyal menjadi angka yang bisa diperiksa."),
@@ -81,8 +76,7 @@ def render(lang: str, x: dict, head: str, ruta, app, LAB_URL: str, EMAIL: str, F
         link = f'<a class="lnk" href="{LAB_URL}" target="_blank" rel="noopener noreferrer">{e(ex)}</a>' if pre == "rr3" and ex else ""
         cards += (f'<article class="hc"><p class="eb">{e(x[pre + "m"])}</p><h3>{e(x[pre + "h"])}</h3><p>{e(x[pre + "p"])}</p>{link}</article>')
     stats = [(TOT["c"], "d1", "d1p"), (TOT["r"], "d2", "d2p"), (TOT["t"], "d3", "d3p"), (TOT["s"], "d4", "d4p")]
-    sl = "".join(f'<div class="st st{n}"><b data-n="{v}">{fmt(v)}</b><h3>{e(t(a))}</h3><p>{e(t(b))}</p></div>' for n, (v, a, b) in enumerate(stats, 1))
-    fuentes = "".join(f'<span>{e(s)}</span><i></i>' for s in ("Radio Browser", "iptv-org", "Natural Earth", "Pluto TV", "XITE", "Rakuten TV")) * 3
+    sl = "".join(f'<div class="st st{n}"><b data-n="{v}">{fmt(v)}</b><h3>{e(t(a))}</h3></div>' for n, (v, a, b) in enumerate(stats, 1))
     campos = "".join(f'<span>{e(s)}</span><i></i>' for s in FIELDS) * 4
     foot = "".join(f'<a href="{ruta(lang, d)}">{e(x["pg_" + d])}</a>' for d in ("research", "studies", "privacy", "terms"))
     strs = {k: P[k][i] for k in P if k.startswith(("pn_",))}
@@ -112,7 +106,6 @@ def render(lang: str, x: dict, head: str, ruta, app, LAB_URL: str, EMAIL: str, F
   <canvas id="gl" role="img" aria-label="3D dot map of the world: radio stations, TV channels and streaming channels by country"></canvas>
   <div class="vig"></div>
   <div class="ch hero" data-a="-1" data-b=".1">
-    <p class="eb rv">{e(t("eyebrow"))}</p>
     <h1><span class="ln"><span>{e(t("h1a"))}</span></span><span class="ln"><span><em>{e(t("h1b"))}</em></span></span></h1>
     <div class="ctas rv"><a class="btn pri" href="{plat}">{e(x["hero_cta1"])}{flecha}</a><a class="btn" href="#story" data-go=".16">{e(t("cta_map"))}</a><a class="btn" href="{ruta(lang, "studies")}">{e(t("cta_how"))}</a></div>
   </div>
@@ -125,7 +118,7 @@ def render(lang: str, x: dict, head: str, ruta, app, LAB_URL: str, EMAIL: str, F
   <aside class="panel" id="panel" aria-hidden="true"><div class="pbox"><p class="pt"><span>{e(t("pn_t"))}</span><em>{e(t("pn_i"))}</em></p>
    <p class="pw"><i></i>{e(t("pn_w"))}</p>
    <ul><li><span>{e(t("pn_s"))}</span><b style="--w:.86"></b></li><li><span>{e(t("pn_s2"))}</span><b style="--w:.62"></b></li><li><span>{e(t("pn_s3"))}</span><b style="--w:.41"></b></li><li><span>{e(t("pn_s4"))}</span><b style="--w:.2"></b></li></ul></div></aside>
-  <div class="final" id="final"><h2 class="sigw">Zonorah<i class="gdot"></i></h2><p class="tag">{e(t("fin_t"))}</p><p class="tag2">{e(t("fin_s"))}</p></div>
+  <div class="final" id="final"><h2 class="sigw">Zonorah<i class="gdot"></i></h2><p class="tag">{e(t("fin_t"))}</p></div>
   <div class="prog" id="prog"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
   <div class="tip" id="tip"></div><div class="ring" id="ring"></div>
  </div>
@@ -133,10 +126,8 @@ def render(lang: str, x: dict, head: str, ruta, app, LAB_URL: str, EMAIL: str, F
 
 <section id="data" class="data" aria-labelledby="dH">
  <div class="dstage"><div class="dhead"><p class="eb rv">{e(t("d_e"))}</p><h2 id="dH" class="rv">{t("d_h")}</h2></div>
-  <div class="dnums" id="dnums">{sl}</div><p class="dsrc rv">{e(t("d_src"))}</p></div>
+  <div class="dnums" id="dnums">{sl}</div></div>
 </section>
-
-<section class="mq" aria-label="{e(t("mq1"))}"><p class="eb">{e(t("mq1"))}</p><div class="mq-row"><div class="mq-track">{fuentes}</div></div></section>
 
 <section id="start" class="start" aria-labelledby="sH"><span class="hz"></span>
  <p class="eb rv">{e(t("s_e"))}</p><h2 id="sH" class="rv">{t("s_h")}</h2><p class="lead rv">{e(x["free_p"])}</p>
