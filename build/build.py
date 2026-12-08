@@ -517,6 +517,9 @@ def pagina(lang: str, pg: str) -> str:
         raise SystemExit(f"[{lang}/{pg}] cambió el número de bloques <style>")
     if p.s.count("<h1") != 1:
         raise SystemExit(f"[{lang}/{pg}] debe tener exactamente un h1 y tiene {p.s.count('<h1')}")
+    if pg == "studies":   # Reports: mismos textos, con el marco oscuro de la portada y del Lab
+        import reportes
+        return reportes.nuevo(lang, p.s, dict(x, _fecha=fecha_larga(lang)), head_nuevo(lang, pg, x), ruta, app, LAB_URL, EMAIL, FILAS, script_idioma)
     return p.s
 
 

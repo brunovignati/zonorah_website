@@ -39,12 +39,13 @@ function dataUI() {
     const b2 = $('b', el), tgt = +b2.dataset.n; if (!shown.has(el) && o > .3) { shown.set(el, 1); if (RM) return; const t0 = performance.now(); (function s(t) { const k = clamp((t - t0) / 1100), e = 1 - Math.pow(1 - k, 3); b2.textContent = fmt(Math.round(tgt * e)); if (k < 1) requestAnimationFrame(s); })(t0); } });
 }
 function platUI() {
+  if (!plat) return;
   const p = prog(plat), n = pns.length, seg = .82 / n;
   pns.forEach((el, i) => { const a = .04 + i * seg, o = ss(a, a + seg * .6, p), up = i < n - 1 ? ss(a + seg, a + seg * 1.6, p) : 0; put(el, '--o', o.toFixed(3)); put(el, '--up', up.toFixed(3)); put(el, 'zIndex', String(i + 1)); });
 }
 let labW = 0;
-function labSize() { labW = Math.max(0, track.scrollWidth - innerWidth + innerWidth * .08); lab.style.height = (labW + innerHeight) + 'px'; }
-function labUI() { const p = prog(lab); put(track, 'transform', `translate3d(${(-labW * p).toFixed(1)}px,0,0)`); }
+function labSize() { if (!lab || !track) return; labW = Math.max(0, track.scrollWidth - innerWidth + innerWidth * .08); lab.style.height = (labW + innerHeight) + 'px'; }
+function labUI() { if (!lab || !track) return; const p = prog(lab); put(track, 'transform', `translate3d(${(-labW * p).toFixed(1)}px,0,0)`); }
 labSize(); addEventListener('resize', labSize); addEventListener('load', labSize); if (document.fonts) document.fonts.ready.then(labSize);
 function loop() { dataUI(); platUI(); labUI(); hdr.classList.toggle('solid', scrollY > 40); requestAnimationFrame(loop); }
 loop();

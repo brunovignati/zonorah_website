@@ -119,14 +119,14 @@ def busto(v: int) -> str:
             f'{acc}</g></svg>')
 
 
-def render(lang, x, head, ruta, app, LAB_URL, EMAIL, FILAS, script_idioma):
+def render(lang, x, head, ruta, app, LAB_URL, EMAIL, FILAS, script_idioma, pg="research", cuerpo=None):
     i = {"en": 0, "es": 1, "id": 2}[lang]
     t = lambda k: L[k][i]  # noqa: E731
     fmt = lambda n: f"{n:,}".replace(",", "," if lang == "en" else ".")  # noqa: E731
     plat = app("/platform/")
-    nav = [(ruta(lang, d), x["pg_" + d], d == "research") for d in ("research", "studies")] + [(plat, x["n_chat"], False)]
+    nav = [(ruta(lang, d), x["pg_" + d], d == pg) for d in ("research", "studies")] + [(plat, x["n_chat"], False)]
     navh = "".join(f'<a href="{h}"{" class=on" if on else ""}>{e(n)}</a>' for h, n, on in nav)
-    langs = "".join(f'<a href="{ruta(l, "research")}"{" aria-current=true" if l == lang else ""} hreflang="{l}">{l.upper()}</a>' for l in ("en", "es", "id"))
+    langs = "".join(f'<a href="{ruta(l, pg)}"{" aria-current=true" if l == lang else ""} hreflang="{l}">{l.upper()}</a>' for l in ("en", "es", "id"))
     flecha = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
     # pestañas: un campo por pestaña
     pres = FILAS["research"]
@@ -148,7 +148,7 @@ def render(lang, x, head, ruta, app, LAB_URL, EMAIL, FILAS, script_idioma):
     fuentes = "".join(f'<span>{e(s)}</span><i></i>' for s in (x["rr4m"], x["rr5m"], x["rr6m"], "Moral narratives", "Radio Browser", "iptv-org")) * 3
     ww = "".join(f'<div class="wi" data-i="{n}"><h3>{e(t(f"w{n}"))}</h3><p class="wp">{e(t(f"w{n}p"))}</p></div>' for n in (1, 2, 3))
     foot = "".join(f'<a href="{ruta(lang, d)}">{e(x["pg_" + d])}</a>' for d in ("research", "studies", "privacy", "terms"))
-    return f"""<!doctype html>
+    out = f"""<!doctype html>
 <html lang="{lang}" class="open">
 <head>
 <meta charset="utf-8">
@@ -184,3 +184,10 @@ def render(lang, x, head, ruta, app, LAB_URL, EMAIL, FILAS, script_idioma):
 </body>
 </html>
 """
+    if cuerpo is not None:   # otra página con el mismo marco (cabecera, pie, estilos)
+        a, b = out.index("<main>") + 6, out.index("</main>")
+        out = out[:a] + "\n" + cuerpo + "\n" + out[b:]
+        out = out.replace('<script defer src="/map/nlab.js?v=2"></script>', '<script defer src="/map/nrep.js?v=1"></script>')
+        out = out.replace('<link rel="stylesheet" href="/map/nlab.css?v=2">', '<link rel="stylesheet" href="/map/nlab.css?v=2"><link rel="stylesheet" href="/map/nrep.css?v=1">')
+        out = out.replace('<body class="nlab">', '<body class="nlab nrep">')
+    return out

@@ -138,18 +138,6 @@ def render(lang: str, x: dict, head: str, ruta, app, LAB_URL: str, EMAIL: str, F
 
 <section class="mq" aria-label="{e(t("mq1"))}"><p class="eb">{e(t("mq1"))}</p><div class="mq-row"><div class="mq-track">{fuentes}</div></div></section>
 
-<section id="platform" class="plat" aria-labelledby="pH">
- <div class="pstage"><div class="phead"><span class="hz"></span><p class="eb rv">{e(t("p_e"))}</p><h2 id="pH" class="rv">{t("p_h")}</h2><p class="lead rv">{e(t("p_i"))}</p>
-  <div class="ctas rv"><a class="btn pri" href="{plat}">{e(x["hero_cta1"])}{flecha}</a><a class="btn" href="{ruta(lang, "studies")}">{e(t("cta_how"))}</a></div></div>
-  <div class="pcards" id="pcards">{steps}</div></div>
-</section>
-
-<section id="lab" class="lab" aria-labelledby="lH">
- <div class="lstage"><div class="ltrack" id="ltrack"><h2 id="lH" class="sr">{e(t("l_e"))}</h2>{cards}</div></div>
-</section>
-
-<section class="mq mq2" aria-label="{e(t("mq2"))}"><p class="eb">{e(t("mq2"))}</p><div class="mq-row"><div class="mq-track slow">{campos}</div></div></section>
-
 <section id="start" class="start" aria-labelledby="sH"><span class="hz"></span>
  <p class="eb rv">{e(t("s_e"))}</p><h2 id="sH" class="rv">{t("s_h")}</h2><p class="lead rv">{e(x["free_p"])}</p>
  <div class="ctas rv"><a class="btn pri" href="{plat}">{e(x["hero_cta1"])}{flecha}</a><a class="btn" href="mailto:{EMAIL}">{e(t("s_mail"))}</a></div></section>
@@ -158,7 +146,7 @@ def render(lang: str, x: dict, head: str, ruta, app, LAB_URL: str, EMAIL: str, F
 <footer><div class="fin"><a class="brand" href="{ruta(lang, "home")}">Zonorah<i></i></a><div class="fl">{foot}</div><a href="mailto:{EMAIL}">{EMAIL}</a><span>© 2026 Zonorah · {e(x["updated"])} {e(x.get("_fecha", ""))}</span></div></footer>
 
 <script>window.ZCFG={cfg};</script>
-<script defer src="/map/world.js"></script><script defer src="/map/stage.js?v=3"></script><script defer src="/map/site.js?v=4"></script>
+<script defer src="/map/world.js"></script><script defer src="/map/stage.js?v=3"></script><script defer src="/map/site.js?v=9"></script>
 </body>
 </html>
 """
