@@ -179,6 +179,44 @@ def seccion_filas(titulo: str, lead: str, cuerpo: str, h1: bool) -> str:
             f'      <div class="casos-list" data-stagger>\n        {cuerpo}\n      </div>\n    </div>\n  </section>')
 
 
+def seccion_laboratorio(lang: str, x: dict, app) -> str:
+    """Neuroscience Lab: portada partida con objeto central (globo), cifras y tarjetas, en la línea de primesec.ai."""
+    tot = json.loads((Path(__file__).parent / "totales.json").read_text())
+    fmt = lambda n: f"{n:,}".replace(",", "." if lang != "en" else ",")  # noqa: E731
+    primera = x["research_lead"].split(". ")[0].rstrip(".") + "."
+    tarjetas = []
+    for n, pre in enumerate(FILAS["research"], 1):
+        tag, h, txt, ex = x[pre + "m"], x[pre + "h"], x[pre + "p"], x.get(pre + "x", "")
+        pie = (f'<a class="rs-more" href="{LAB_URL}" target="_blank" rel="noopener noreferrer">{e(ex)}</a>' if pre == "rr3" and ex
+               else (f'<span class="rs-more">{e(ex)}</span>' if ex else ""))
+        tarjetas.append(f'<article class="rs-card" data-reveal><i class="rs-plus" aria-hidden="true"></i><span class="rs-n">{n:02d}</span>'
+                        f'<span class="mono rs-tag">{e(tag)}</span><h3>{e(h)}</h3><p>{e(txt)}</p>{pie}</article>')
+    fuentes = "".join(f'<span class="mono">{e(f)}</span>' for f in x["fuentes"].split(" · ")[:6]) * 3
+    flecha = '<svg aria-hidden="true"><use href="#i-arrow"/></svg>'
+    grid = ('<svg class="rs-grid" viewBox="0 0 1400 800" preserveAspectRatio="none" aria-hidden="true">'
+            '<g stroke="rgba(238,243,232,.13)" stroke-width="1" fill="none" vector-effect="non-scaling-stroke">'
+            '<path d="M0 470H1400M0 640H1400M190 0V800M1210 120V800M190 470L0 700M190 470L420 640M1210 470L1400 330M1210 470L980 640"/></g>'
+            '<g stroke="rgba(159,232,112,.55)" stroke-width="1.2"><path d="M190 462v16M182 470h16M1210 462v16M1202 470h16M700 632v16M692 640h16"/></g></svg>')
+    return (
+        '<section class="rs-hero is-dark" data-theme="dark" data-sec="01" aria-labelledby="rsTitle">\n'
+        f'  {grid}\n  <canvas id="rsGlobe" class="rs-globe" role="img" aria-label="Rotating globe of radio, TV and streaming stations"></canvas>\n'
+        '  <div class="container rs-top">\n    <div class="rs-left">\n'
+        f'      <h1 class="display rs-h1" id="rsTitle" data-reveal>{e(x["pg_research"])}.</h1>\n'
+        f'      <p class="rs-lead" data-reveal>{e(primera)}</p>\n'
+        f'      <a class="btn btn-lime magnetic" href="{app("/platform/")}" data-cursor="Ir" data-reveal>{e(x["hero_cta1"])}{flecha}</a>\n    </div>\n'
+        f'    <p class="rs-right display" data-reveal>{e(x["rs_right"])}</p>\n  </div>\n'
+        f'  <div class="logos rs-logos" aria-hidden="true"><div class="logos-track">{fuentes}</div></div>\n'
+        '  <script defer src="/map/globe.js"></script><script defer src="/map/lab.js"></script>\n</section>\n'
+        '<section class="rs-stats is-dark" data-theme="dark" data-sec="02" aria-label="Figures"><div class="container rs-stats-in">'
+        f'<div class="rs-stat"><b data-n="{tot["r"]}">{fmt(tot["r"])}</b><span>{e(x["rs_s1"])}</span></div>'
+        f'<div class="rs-stat"><b data-n="{tot["t"]}">{fmt(tot["t"])}</b><span>{e(x["rs_s2"])}</span></div>'
+        f'<div class="rs-stat"><b data-n="{tot["c"]}">{fmt(tot["c"])}</b><span>{e(x["rs_s3"])}</span></div></div></section>\n'
+        '<section class="rs-cards is-dark" data-theme="dark" data-sec="03" aria-labelledby="rsH"><div class="container">'
+        f'<div class="rs-head"><p class="mono rs-kick">{e(x["pg_research"])}</p><h2 class="display" id="rsH" data-reveal>{e(x["rs_h"])}</h2>'
+        f'<p class="rs-sub" data-reveal>{e(x["research_lead"])}</p></div><div class="rs-grid-cards">{"".join(tarjetas)}</div></div></section>')
+
+
+
 def seccion_faq(lang: str) -> str:
     """Preguntas frecuentes visibles (el marcado FAQPage de `head_nuevo` repite exactamente este texto)."""
     cuerpo = "\n        ".join(
@@ -219,7 +257,7 @@ def pagina(lang: str, pg: str) -> str:
     # Sin logos de emisoras de un país: la tira muestra los tipos de fuente, en el idioma activo.
     tipos = "".join(f'<span class="mono" style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;opacity:.7">{e(t)}</span>'
                     for t in x["fuentes"].split(" · ")[:6])
-    rs(r'(<div class="logos-track" id="logoTrack">).*?(\n    </div>\n  </div>\n</section>)', lambda m: m.group(1) + tipos + m.group(2), 1)
+    rs(r'(<div class="logos-track" id="logoTrack">).*?(\n    </div>\n  </div>\n  </div>\n  <script defer)', lambda m: m.group(1) + tipos + m.group(2), 1)
     rp('<span>Sintonizando</span><b id="loaderSrc">América TV</b>', f'<span>{e(x["loader_tuning"])}</span><b id="loaderSrc">Radio</b>', 1)
     fu = json.dumps(x["fuentes"].split(" · ")[:6], ensure_ascii=False)
     rs(r"var SOURCES = \[[^\]]*\];", lambda m: "var SOURCES = " + fu + ";", 1)
@@ -251,14 +289,22 @@ def pagina(lang: str, pg: str) -> str:
        f'<div class="menu-foot"><span>{EMAIL}</span></div>', 1)
 
     # ---- hero (solo en la portada)
-    rp('<span class="line-inner">Radio, TV<br class="br-m"> e internet.</span>', f'<span class="line-inner">{e(x["h1a"])}</span>', 1)
-    # Solo «Zonorah.»: se quitan las líneas «Media Neuroscience» y «Lab.» del titular de la portada.
-    rp('      <span class="line"><span class="line-inner">Sintonizados</span></span>\n', '', 1)
+    # Titular de la portada: la frase de marca en dos líneas (como «The cloud is a place.» en la referencia)
+    p1, p2 = x["hero_lead"].split(", ", 1)
+    rp('<span class="line-inner">Radio, TV<br class="br-m"> e internet.</span>', f'<span class="line-inner">{e(p1)},</span>', 1)
+    rp('<span class="line-inner">Sintonizados</span>', f'<span class="line-inner"><em>{e(p2)}</em></span>', 1)
     rp('      <span class="line"><span class="line-inner"><em>las 24 horas.</em></span></span>\n', '', 1)
-    # Tercer botón del hero: el mapa mundial de radios, TV y streaming (/world/)
-    rs(r'(<div class="hero-ctas" data-reveal>.*?)(</div>)', lambda m: m.group(1) + '<a class="btn btn-ghost magnetic" href="/world/" data-cursor="Ir">' + {"en": "World map", "es": "Mapa mundial", "id": "Peta dunia"}[lang] + '</a>\n      ' + m.group(2), 1)
-    # La frase va ENCIMA del bloque de botones (dentro de él se aplastaba al lado de los botones en móvil).
-    rp('<div class="hero-bottom">', f'<p class="lead hero-lead" data-reveal>{e(x["hero_lead"].split(", ", 1)[0])},<span class="lead-g">{e(x["hero_lead"].split(", ", 1)[1])}</span></p>\n      <div class="hero-bottom">', 1)
+    rp('<h1 class="display h-xxl hero-title" id="heroTitle">', '<p class="wm-eyebrow" data-reveal>Zonorah</p>\n    <h1 class="display h-xxl hero-title" id="heroTitle">', 1)
+    # Capítulos del mapa (el texto lleva marcadores {R}, {T}… que el script rellena con las cifras reales)
+    cap = lambda n, eye, h, pr, extra="", cls="": (f'<div class="wm-chap{cls}"><p class="wm-eyebrow">{eye}</p><h2>{h}</h2><p>{pr}</p>{extra}</div>')  # noqa: E731
+    cta_fin = f'<a class="btn btn-lime magnetic" href="{app("/platform/")}" data-cursor="Ir">{e(x["hero_cta1"])}<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>'
+    capitulos = "".join([
+        cap(1, "01 · " + e(x["wm_e1"]), e(x["wm_h1"]), e(x["wm_p1"])),
+        cap(2, "02 · " + e(x["wm_e2"]), e(x["wm_h2"]), e(x["wm_p2"])),
+        cap(3, "03 · " + e(x["wm_e3"]), e(x["wm_h3"]), e(x["wm_p3"])),
+        cap(4, "04 · " + e(x["wm_e4"]), e(x["wm_h4"]), e(x["wm_p4"])),
+        cap(5, "Zonorah", "<em>" + e(x["hero_lead"]) + "</em>", e(x["wm_p5"]), cta_fin, " end")])
+    rp('<!--WM-CHAPTERS-->', capitulos, 1)
     rp('href="/datos/planes" data-cursor="Ir">Empieza gratis', f'href="{app("/platform/")}" data-cursor="Ir">{e(x["hero_cta1"])}', 1)
     rp('href="#como" data-scroll data-cursor="Bajar">Cómo funciona', f'href="{ruta(lang, "method")}" data-cursor="Ir">{e(x["hero_cta2"])}', 1)
 
@@ -391,7 +437,7 @@ def pagina(lang: str, pg: str) -> str:
         cuerpo = [a_h1(sec("como"), "comoTitle"),
                   seccion_filas(x["limits_h"], x["limits_lead"], filas(lang, x, "method"), h1=False), demo]
     elif pg == "research":
-        cuerpo = [seccion_filas(x["pg_research"], x["research_lead"], filas(lang, x, "research"), h1=True), demo]
+        cuerpo = [seccion_laboratorio(lang, x, app), demo]
     elif pg == "data":
         cuerpo = [seccion_filas(x["pg_data"], x["data_lead"], filas(lang, x, "data"), h1=True), sec("precios"), demo]
     elif pg == "studies":
@@ -576,7 +622,6 @@ def main():
         + "".join(f'<xhtml:link rel="alternate" hreflang="{m}" href="{url(m, pg)}"/>' for m in LANGS)
         + f'<xhtml:link rel="alternate" hreflang="x-default" href="{url("en", pg)}"/></url>\n'
         for pg in PAGINAS for l in LANGS)
-    urls += f"<url><loc>{SITE}/world/</loc><lastmod>{UPDATED}</lastmod></url>\n"
     urls += "".join(f"<url><loc>{SITE}/platform/{p}</loc><lastmod>{UPDATED}</lastmod></url>\n" for p in PLATAFORMA_PUBLICA)
     escribir(PUBLIC / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
              'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + urls + "</urlset>\n")
