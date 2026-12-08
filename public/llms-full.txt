@@ -85,26 +85,6 @@ Zonorah began as an instrument and later became a laboratory of the same name. T
 
 medianeuroscience.org ↗
 
-## The instrument
-
-https://zonorah.com/data/
-
-How many minutes a word was on air, by station and by day.
-
-### Compare: Comparator
-
-Up to four words at once, grouped by station, day, hour, region or type of station. The search ignores capital letters and accents and includes variants.
-
-The coverage table shows which stations and hours are recorded
-
-### Download: Downloads and charts
-
-Each comparison downloads as a CSV file with the same columns as the table. The same comparison can be embedded in an article as a chart that shows its source.
-
-### Ask: AI assistant
-
-It summarises the transcripts and quotes short fragments with station and time. It does not give names or data of private individuals. Transcripts are automatic, so a summary can contain mistakes.
-
 ### Access
 
 Every paid plan starts with a 7-day free trial, once per person. A card is required: it is charged when the trial ends unless you cancel before.

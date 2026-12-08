@@ -9,7 +9,7 @@ Cada reemplazo comprueba que el fragmento original existe, así que si la planti
 voz alta en vez de dejar texto colado. Las páginas se arman con las secciones de la plantilla.
 
 Páginas (ver `content.PAGINAS` y `content.SLUGS`):
-    /  /research/  /data/  /reports/  /privacy/            (inglés)
+    /  /research/  /reports/  /privacy/            (inglés)
     /es/  /es/metodo/  /es/investigacion/  /es/datos-abiertos/  …    (español)
     /id/  /id/metode/  /id/riset/  /id/data/  …                      (indonesio)
 más 404.html, sitemap.xml, robots.txt, llms.txt y llms-full.txt.
@@ -247,7 +247,7 @@ def pagina(lang: str, pg: str) -> str:
     rp, rs = p.rp, p.re_sub
     ll = f"lang={lang}"
     app = lambda r: r + ("&" if "?" in r else "?") + ll  # noqa: E731
-    data_precios = ruta(lang, "data") + "#precios"
+    data_precios = ruta(lang, "studies") + "#precios"
 
     # ---- documento
     rp('<html lang="es">', f'<html lang="{lang}">', 1)
@@ -268,7 +268,7 @@ def pagina(lang: str, pg: str) -> str:
 
     def enlaces(menu: bool) -> str:
         items = []
-        for destino in ("research", "data", "studies"):
+        for destino in ("research", "studies"):
             act = ' class="active" aria-current="page"' if destino == pg else ""
             items.append(f'<a href="{ruta(lang, destino)}"{act}>{e(x["pg_" + destino])}</a>')
         items.append(f'<a href="{app("/platform/")}">{e(x["n_chat"])}</a>')
@@ -419,7 +419,7 @@ def pagina(lang: str, pg: str) -> str:
     rp("<p>Radio, televisión y streaming escuchados con IA, las 24 horas.</p>", f'<p>{e(x["f_tag"])}</p>', 1)
     cols = iter([
         f'<div class="foot-col"><h4>{e(x["f_lab"])}</h4>'
-        + "".join(f'<a href="{ruta(lang, d)}">{e(x["pg_" + d])}</a>' for d in ("research", "data", "studies")) + "</div>",
+        + "".join(f'<a href="{ruta(lang, d)}">{e(x["pg_" + d])}</a>' for d in ("research", "studies")) + "</div>",
         f'<div class="foot-col"><h4>{e(x["f_contact"])}</h4><a href="mailto:{EMAIL}">{EMAIL}</a></div>',
         f'<div class="foot-col"><h4>{e(x["f_legal"])}</h4><a href="{ruta(lang, "privacy")}">{e(x["pg_privacy"])}</a>'
         f'<a href="{ruta(lang, "terms")}">{e(x["pg_terms"])}</a></div>'])
@@ -439,10 +439,9 @@ def pagina(lang: str, pg: str) -> str:
                   seccion_filas(x["home_h"], x["home_lead"], filas(lang, x, "home"), h1=False), demo]
     elif pg == "research":
         cuerpo = [seccion_laboratorio(lang, x, app), demo]
-    elif pg == "data":
-        cuerpo = [seccion_filas(x["pg_data"], x["data_lead"], filas(lang, x, "data"), h1=True), sec("precios"), demo]
     elif pg == "studies":
-        cuerpo = [a_h1(sec("informes"), "infTitle"), demo]
+        cuerpo = [a_h1(sec("informes"), "infTitle"),
+                  seccion_filas(x["pg_data"], x["data_lead"], filas(lang, x, "data"), h1=False), sec("precios"), demo]
     elif pg == "privacy":
         cuerpo = [seccion_filas(x["pg_privacy"], x["privacy_lead"], filas(lang, x, "privacy"), h1=True), demo]
     elif pg == "terms":
@@ -588,7 +587,7 @@ def llms_full() -> str:
     def bloque(pg):
         out = f"## {x['pg_' + pg]}\n\n{url('en', pg)}\n\n"
         lead = {"home": x["home_lead"], "research": x["research_lead"],
-                "data": x["data_lead"], "studies": x["studies_lead"], "privacy": x["privacy_lead"],
+                "studies": x["studies_lead"], "privacy": x["privacy_lead"],
                 "terms": x["terms_lead"]}[pg]
         out += lead + "\n\n"
         for pre in FILAS.get(pg, ()):
@@ -599,7 +598,7 @@ def llms_full() -> str:
     pasos = "".join(f"{i}. {x[f's{i}t']}. {x[f's{i}p']}\n" for i in range(1, 5))
     return (f"# Zonorah, Media Neuroscience Lab\n\n> {x['d_home']}\n\nLast updated: {UPDATED}\n\n{x['hero_lead']}\n\n"
             + bloque("home") + f"## How the numbers are made\n\n{pasos}\n"
-            + "".join(bloque(p) for p in ("research", "data")) + f"### Access\n\n{x['precios_lead']}\n\n{pl}\n"
+            + "".join(bloque(p) for p in ("research",)) + f"### Access\n\n{x['precios_lead']}\n\n{pl}\n"
             + bloque("studies") + bloque("privacy") + bloque("terms") + f"Contact: {EMAIL}\n\n## Other languages\n\n"
             + "".join(f"- {NOMBRES[l]}: {url(l, 'home')}\n" for l in ("es", "id")))
 
