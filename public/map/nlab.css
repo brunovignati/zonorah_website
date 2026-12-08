@@ -67,3 +67,15 @@
  .tab-s{width:46vw;height:34vh;top:auto;bottom:34vh;left:auto;right:6vw;transform:none;opacity:.5}
  .tnav{gap:8px}.tn{font-size:10px}.nwhy-g{grid-template-columns:1fr}.nwhy-s{display:none}.nwhy-g{height:auto}}
 @media (prefers-reduced-motion:reduce){.nl>span,.nr{animation:none;transform:none;opacity:1}.nh-s .bust{animation:none}}
+
+/* endtext: tres líneas gigantes que se rellenan con el scroll */
+.nfill{height:320vh;position:relative}
+.nfill-st{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 var(--gut);overflow:hidden}
+.nfl{position:relative;font:600 clamp(40px,10.5vw,170px)/1.02 var(--f);letter-spacing:-.045em;white-space:nowrap;margin:0}
+.nfl .b{color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.28)}
+.nfl .f{position:absolute;left:0;top:0;color:var(--acc,#B7F08F);clip-path:inset(0 calc(100% - var(--p,0)*100%) 0 0)}
+@media(prefers-reduced-motion:reduce){.nfl .f{--p:1}}
+/* botones: relleno que entra al pasar el cursor */
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::before{content:"";position:absolute;inset:0;background:#fff;transform:translateY(101%);transition:transform .45s cubic-bezier(.625,.05,0,1);z-index:-1}
+.btn:hover::before{transform:none}.btn:hover{color:#0A1208}

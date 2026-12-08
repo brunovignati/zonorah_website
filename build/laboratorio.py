@@ -24,6 +24,9 @@ L = {
     "val_t": ("Every age has a place where its morals are argued. Ours is the broadcast and the feed, shaped by the algorithm. Zonorah listens to that conversation in {C} countries and measures which values, which stories and which arguments get the airtime.",
               "Cada época tiene un lugar donde se discute su moral. El nuestro es la emisión y el feed, moldeados por el algoritmo. Zonorah escucha esa conversación en {C} países y mide qué valores, qué relatos y qué argumentos reciben el tiempo en el aire.",
               "Setiap zaman punya tempat untuk memperdebatkan moralnya. Tempat kita adalah siaran dan umpan media, yang dibentuk algoritma. Zonorah mendengarkan percakapan itu di {C} negara dan mengukur nilai, kisah, dan argumen mana yang mendapat durasi tayang."),
+    "f1": ("Before the algorithm.", "Antes del algoritmo.", "Sebelum algoritma."),
+    "f2": ("In the algorithm.", "En el algoritmo.", "Di dalam algoritma."),
+    "f3": ("After the algorithm.", "Después del algoritmo.", "Setelah algoritma."),
     "tab_more": ("Read more", "Leer más", "Selengkapnya"),
     "w_h": ("Ethos. Logos. Pathos.", "Ethos. Logos. Pathos.", "Ethos. Logos. Pathos."),
     "w1": ("Ethos", "Ethos", "Ethos"),
@@ -115,7 +118,7 @@ def render(lang, x, head, ruta, app, LAB_URL, EMAIL, FILAS, script_idioma):
 {script_idioma(lang, x)}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/map/portada.css?v=4"><link rel="stylesheet" href="/map/nlab.css?v=1">
+<link rel="stylesheet" href="/map/portada.css?v=4"><link rel="stylesheet" href="/map/nlab.css?v=2">
 </head>
 <body class="nlab">
 <header id="hdr"><a class="brand" href="{ruta(lang, "home")}" aria-label="Zonorah">Zonorah<i></i></a>
@@ -129,6 +132,7 @@ def render(lang, x, head, ruta, app, LAB_URL, EMAIL, FILAS, script_idioma):
   <div class="nh-s" aria-hidden="true">{busto(0)}</div></div>
  <div class="nstats" id="nstats">{sh}</div></section>
 <section class="mq nmq" aria-hidden="true"><div class="mq-row"><div class="mq-track">{fuentes}</div></div></section>
+<section class="nfill" id="nfill" aria-label="{e(t("f1"))} {e(t("f2"))} {e(t("f3"))}"><div class="nfill-st">{"".join(f'<p class="nfl" aria-hidden="true"><span class="b">{e(t(k))}</span><span class="f">{e(t(k))}</span></p>' for k in ("f1","f2","f3"))}</div></section>
 <section class="nval" aria-labelledby="vH"><p class="eb">{e(t("val_k"))}</p><h2 id="vH" class="sr">{e(t("val"))}</h2><p class="nval-t" id="nval">{words}</p></section>
 <section class="ntabs" id="ntabs" aria-label="{e(x["rs_h"])}"><div class="ntabs-st"><div class="ngrid" aria-hidden="true"></div>{tabs}<div class="tnav">{navt}</div></div></section>
 <section class="nwhy" id="nwhy" aria-labelledby="wH"><div class="nwhy-st"><h2 id="wH" class="nwhy-h">{e(t("w_h"))}</h2>
@@ -137,7 +141,7 @@ def render(lang, x, head, ruta, app, LAB_URL, EMAIL, FILAS, script_idioma):
  <div class="ctas"><a class="btn pri" href="{plat}">{e(x["hero_cta1"])}{flecha}</a><a class="btn" href="mailto:{EMAIL}">{e(t("mail"))}</a></div></div></section>
 </main>
 <footer><div class="fin"><a class="brand" href="{ruta(lang, "home")}">Zonorah<i></i></a><div class="fl">{foot}</div><a href="mailto:{EMAIL}">{EMAIL}</a><span>© 2026 Zonorah · {e(x["updated"])} {e(x.get("_fecha", ""))}</span></div></footer>
-<script defer src="/map/nlab.js?v=1"></script>
+<script defer src="/map/nlab.js?v=2"></script>
 </body>
 </html>
 """

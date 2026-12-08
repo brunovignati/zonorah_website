@@ -83,8 +83,6 @@ The researcher adds: external neural data and its temporal alignment with the st
 
 Zonorah began as an instrument and later became a laboratory of the same name. The laboratory supports research on media by making the instrument publicly available under a subscription model. Its approach follows the computational work of the Media Neuroscience Lab at UC Santa Barbara, which studies, among other subjects, moral narratives in news and entertainment, text mining and large media datasets. Zonorah does not perform brain imaging or experiments with participants; research on the brain is conducted separately and uses these figures.
 
-medianeuroscience.org ↗
-
 ### Access
 
 Every paid plan starts with a 7-day free trial, once per person. A card is required: it is charged when the trial ends unless you cancel before.
