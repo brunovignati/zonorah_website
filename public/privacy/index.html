@@ -1061,7 +1061,7 @@ try{document.cookie="zonorah_lang=en; path=/; max-age=31536000; SameSite=Lax"}ca
   var heroTitle = $('#heroTitle'), heroLines = $$('.hero-title .line-inner');
   function fitTitle() {
     if (!heroTitle) return;
-    var MAX = 92, MIN = 36;   // capa clara: titular fino y más contenido
+    var MAX = 150, MIN = 36;   // capa clara: titular fino y más contenido
     heroTitle.style.fontSize = MAX + 'px';
     var widest = 0;
     heroLines.forEach(function (l) { l.style.whiteSpace = 'nowrap'; var br = l.querySelector('.br-m'), brShown = br && getComputedStyle(br).display !== 'none';

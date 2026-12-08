@@ -252,8 +252,9 @@ def pagina(lang: str, pg: str) -> str:
 
     # ---- hero (solo en la portada)
     rp('<span class="line-inner">Radio, TV<br class="br-m"> e internet.</span>', f'<span class="line-inner">{e(x["h1a"])}</span>', 1)
-    rp('<span class="line-inner">Sintonizados</span>', f'<span class="line-inner">{e(x["h1b"])}</span>', 1)
-    rp('<span class="line-inner"><em>las 24 horas.</em></span>', f'<span class="line-inner"><em>{e(x["h1c"])}</em></span>', 1)
+    # Solo «Zonorah.»: se quitan las líneas «Media Neuroscience» y «Lab.» del titular de la portada.
+    rp('      <span class="line"><span class="line-inner">Sintonizados</span></span>\n', '', 1)
+    rp('      <span class="line"><span class="line-inner"><em>las 24 horas.</em></span></span>\n', '', 1)
     # La frase va ENCIMA del bloque de botones (dentro de él se aplastaba al lado de los botones en móvil).
     rp('<div class="hero-bottom">', f'<p class="lead hero-lead" data-reveal>{e(x["hero_lead"].split(", ", 1)[0])},<span class="lead-g">{e(x["hero_lead"].split(", ", 1)[1])}</span></p>\n      <div class="hero-bottom">', 1)
     rp('href="/datos/planes" data-cursor="Ir">Empieza gratis', f'href="{app("/platform/")}" data-cursor="Ir">{e(x["hero_cta1"])}', 1)

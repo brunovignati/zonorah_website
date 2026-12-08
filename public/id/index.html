@@ -861,8 +861,6 @@ try{document.cookie="zonorah_lang=id; path=/; max-age=31536000; SameSite=Lax"}ca
     
     <h1 class="display h-xxl hero-title" id="heroTitle">
       <span class="line"><span class="line-inner">Zonorah.</span></span>
-      <span class="line"><span class="line-inner">Media Neuroscience</span></span>
-      <span class="line"><span class="line-inner"><em>Lab.</em></span></span>
     </h1>
     
     <p class="lead hero-lead" data-reveal>Apa yang dipikirkan dunia,<span class="lead-g">menjadi data.</span></p>
@@ -1154,7 +1152,7 @@ try{document.cookie="zonorah_lang=id; path=/; max-age=31536000; SameSite=Lax"}ca
   var heroTitle = $('#heroTitle'), heroLines = $$('.hero-title .line-inner');
   function fitTitle() {
     if (!heroTitle) return;
-    var MAX = 92, MIN = 36;   // capa clara: titular fino y más contenido
+    var MAX = 150, MIN = 36;   // capa clara: titular fino y más contenido
     heroTitle.style.fontSize = MAX + 'px';
     var widest = 0;
     heroLines.forEach(function (l) { l.style.whiteSpace = 'nowrap'; var br = l.querySelector('.br-m'), brShown = br && getComputedStyle(br).display !== 'none';
